@@ -1,0 +1,8 @@
+{
+  "id": "prayer_room",
+  "displayName": "Betstube",
+  "description": "Ein Ort für Gebet und Trost. Jede Runde etwas mehr Moral. Im Prototyp keiner Konfession zugeordnet.",
+  "materialCost": 15,
+  "buildTurns": 3,
+  "moralePerTurn": 2
+}

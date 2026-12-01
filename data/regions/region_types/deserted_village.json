@@ -1,0 +1,36 @@
+{
+  "id": "deserted_village",
+  "displayName": "Wüstung",
+  "description": "Ein verlassenes Dorf. Balken, Steine und vielleicht Überlebende.",
+  "icon": "⌂̸",
+  "spawnWeight": 3,
+  "dangerMin": 3,
+  "dangerMax": 6,
+  "enemy": "Marodeure",
+  "securedYield": {
+    "material": 3,
+    "food": 0.5
+  },
+  "gatherYield": {
+    "material": 10,
+    "food": 2
+  },
+  "raidRiskWhenSecured": 0.05,
+  "finds": [
+    {
+      "id": "church_treasure",
+      "text": "Unter den Dielen der Kirche liegt etwas verborgen.",
+      "chance": 0.45,
+      "effects": {},
+      "triggersEvent": "church_treasure"
+    },
+    {
+      "id": "survivors",
+      "text": "Zwei Überlebende kriechen aus einem Keller.",
+      "chance": 0.3,
+      "effects": {
+        "population": 2
+      }
+    }
+  ]
+}

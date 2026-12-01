@@ -1,0 +1,10 @@
+{
+  "id": "farmers_son",
+  "displayName": "Bauernsohn",
+  "description": "Stark und zäh, aber nie weiter als bis zum nächsten Markt gekommen.",
+  "strengthMod": 1.05,
+  "preferredTraits": [
+    "frugal",
+    "daredevil"
+  ]
+}

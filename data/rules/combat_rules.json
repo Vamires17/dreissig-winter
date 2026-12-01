@@ -1,0 +1,74 @@
+{
+  "equipmentFactor": 0.25,
+  "dangerFactor": 2.0,
+  "randomVariance": 0.3,
+  "thresholds": {
+    "clearVictory": 1.6,
+    "narrowVictory": 1.0,
+    "retreat": 0.6
+  },
+  "tactics": {
+    "attack": {
+      "displayName": "Angriff",
+      "description": "Mehr Stärke, aber mehr Verluste.",
+      "strength": 1.25,
+      "losses": 1.4
+    },
+    "caution": {
+      "displayName": "Vorsicht",
+      "description": "Weniger Stärke und Verluste. Statt einer Niederlage eher ein Rückzug.",
+      "strength": 0.85,
+      "losses": 0.6,
+      "defeatToRetreatChance": 0.6
+    },
+    "ambush": {
+      "displayName": "Hinterhalt",
+      "description": "Nur in erkundeten Regionen. Viel Stärke, ohne Spurenleser riskant.",
+      "strength": 1.4,
+      "losses": 0.9,
+      "requiresExplored": true,
+      "failChanceWithoutTracker": 0.35,
+      "failStrength": 0.7
+    }
+  },
+  "lossFraction": {
+    "clear": 0.05,
+    "narrow": 0.2,
+    "retreat": 0.25,
+    "defeat": 0.5
+  },
+  "woundChanceOnNarrow": 0.3,
+  "deathChanceAtThreshold": 0.5,
+  "woundedStrength": 0.85,
+  "thresholdStrength": 0.65,
+  "healTurns": {
+    "wounded": 2,
+    "threshold": 4
+  },
+  "morale": {
+    "clear": 4,
+    "narrow": 2,
+    "retreat": -2,
+    "defeat": -8,
+    "leaderDeath": -15
+  },
+  "encounterChancePerDanger": 0.06,
+  "prognosis": [
+    {
+      "minRatio": 1.6,
+      "label": "Gute Chancen"
+    },
+    {
+      "minRatio": 1.1,
+      "label": "Ausgeglichen"
+    },
+    {
+      "minRatio": 0.7,
+      "label": "Riskant"
+    },
+    {
+      "minRatio": 0,
+      "label": "Aussichtslos"
+    }
+  ]
+}

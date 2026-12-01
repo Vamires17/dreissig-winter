@@ -1,0 +1,10 @@
+{
+  "id": "granary",
+  "displayName": "Kornspeicher mit Versteck",
+  "description": "Höheres Lagerlimit, weniger Verderb. Ein Teil der Vorräte bleibt vor Fouragieren verborgen.",
+  "materialCost": 15,
+  "buildTurns": 3,
+  "storageBonus": 80,
+  "spoilageMod": 0.3,
+  "forageProtection": 0.5
+}

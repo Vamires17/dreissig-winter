@@ -1,0 +1,29 @@
+{
+  "id": "plague_village",
+  "displayName": "Pestdorf",
+  "description": "Ein Dorf, das die Pest geleert hat. Vorräte liegen herum, doch die Seuche wartet.",
+  "icon": "✚",
+  "spawnWeight": 1.5,
+  "dangerMin": 2,
+  "dangerMax": 4,
+  "enemy": "die Seuche",
+  "securedYield": {
+    "material": 1.5
+  },
+  "gatherYield": {
+    "material": 6,
+    "food": 6
+  },
+  "raidRiskWhenSecured": 0.02,
+  "plagueOnEnter": true,
+  "finds": [
+    {
+      "id": "plague_stores",
+      "text": "In den Häusern liegen unberührte Vorräte.",
+      "chance": 0.5,
+      "effects": {
+        "food": 8
+      }
+    }
+  ]
+}

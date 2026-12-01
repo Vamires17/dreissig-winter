@@ -1,0 +1,38 @@
+{
+  "id": "church_treasure",
+  "number": 7,
+  "title": "Versteckter Kirchenschatz",
+  "text": "In der Wüstung findet euer Trupp unter den Dielen einen Kelch, Leuchter und ein paar Münzen.",
+  "weight": 0,
+  "triggeredOnly": true,
+  "options": [
+    {
+      "id": "trade",
+      "label": "Eintauschen",
+      "description": "+25 Nahrung",
+      "effects": {
+        "food": 25
+      },
+      "resultText": "Ein Händler an der Straße zahlt in Korn."
+    },
+    {
+      "id": "enshrine",
+      "label": "In der Betstube aufstellen",
+      "description": "+10 Moral (nur mit Betstube)",
+      "requires": {
+        "building": "prayer_room"
+      },
+      "effects": {
+        "morale": 10
+      },
+      "resultText": "Im Kerzenlicht glänzt der Kelch. Für einen Abend ist die Not weit weg."
+    },
+    {
+      "id": "leave",
+      "label": "Liegenlassen",
+      "description": "Keine Folgen",
+      "effects": {},
+      "resultText": "Was der Kirche gehört, bleibt bei der Kirche."
+    }
+  ]
+}

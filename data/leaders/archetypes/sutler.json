@@ -1,0 +1,10 @@
+{
+  "id": "sutler",
+  "displayName": "Marketenderin",
+  "description": "Ist mit dem Tross gezogen und weiß, wie Soldaten denken.",
+  "strengthMod": 0.95,
+  "preferredTraits": [
+    "frugal",
+    "local"
+  ]
+}

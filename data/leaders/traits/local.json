@@ -1,0 +1,6 @@
+{
+  "id": "local",
+  "displayName": "Ortskundig",
+  "description": "Häufigere Funde beim Erkunden.",
+  "exploreFindBonus": 0.2
+}

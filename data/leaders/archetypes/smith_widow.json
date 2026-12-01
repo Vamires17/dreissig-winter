@@ -1,0 +1,10 @@
+{
+  "id": "smith_widow",
+  "displayName": "Schmiedewitwe",
+  "description": "Führt die Esse weiter und lässt sich nichts gefallen.",
+  "strengthMod": 1.05,
+  "preferredTraits": [
+    "cautious",
+    "veteran"
+  ]
+}

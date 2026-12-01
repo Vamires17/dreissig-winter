@@ -1,0 +1,10 @@
+{
+  "id": "barber",
+  "displayName": "Bader",
+  "description": "Kennt Wunden, Fieber und die Pest.",
+  "strengthMod": 0.95,
+  "preferredTraits": [
+    "plague_scarred",
+    "cautious"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "highway",
+  "displayName": "Heerstraße",
+  "description": "Hier ziehen Heere, Händler und Deserteure vorbei. Tausch bringt Nahrung, aber jeder sieht euch.",
+  "icon": "═",
+  "spawnWeight": 0,
+  "dangerMin": 3,
+  "dangerMax": 5,
+  "enemy": "Deserteure",
+  "securedYield": {
+    "food": 3
+  },
+  "gatherYield": {
+    "food": 6,
+    "material": 3
+  },
+  "raidRiskWhenSecured": 0.15,
+  "finds": [
+    {
+      "id": "news",
+      "text": "Ein Bote erzählt, in Prag sei Frieden geschlossen worden. Die Heere ziehen trotzdem weiter.",
+      "chance": 0.4,
+      "effects": {
+        "morale": -1
+      }
+    },
+    {
+      "id": "deserter",
+      "text": "Ein Deserteur schließt sich euch an.",
+      "chance": 0.3,
+      "effects": {
+        "population": 1
+      }
+    }
+  ]
+}

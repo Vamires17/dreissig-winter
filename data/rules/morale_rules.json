@@ -1,0 +1,42 @@
+{
+  "tiers": [
+    {
+      "id": "confident",
+      "name": "Zuversicht",
+      "minMorale": 70,
+      "productionMod": 1.1,
+      "combatMod": 1.1,
+      "description": "+10 % Produktion"
+    },
+    {
+      "id": "normal",
+      "name": "Gefasst",
+      "minMorale": 40,
+      "productionMod": 1.0,
+      "combatMod": 1.0,
+      "description": "Keine Auswirkung"
+    },
+    {
+      "id": "despair",
+      "name": "Verzweiflung",
+      "minMorale": 20,
+      "productionMod": 0.8,
+      "combatMod": 0.9,
+      "description": "−20 % Produktion"
+    },
+    {
+      "id": "unrest",
+      "name": "Unruhe",
+      "minMorale": 0,
+      "productionMod": 0.7,
+      "combatMod": 0.8,
+      "description": "Abwanderung, die Gemeinde droht zu zerfallen"
+    }
+  ],
+  "perIdleWorker": 0.3,
+  "maxIdleBonus": 2,
+  "fullStoresTurns": 4,
+  "fullStoresBonus": 1,
+  "min": 0,
+  "max": 100
+}

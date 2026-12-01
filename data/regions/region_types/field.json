@@ -1,0 +1,27 @@
+{
+  "id": "field",
+  "displayName": "Acker",
+  "description": "Verlassene Felder, die noch tragen.",
+  "icon": "≡",
+  "spawnWeight": 4,
+  "dangerMin": 1,
+  "dangerMax": 3,
+  "enemy": "verzweifelte Bauern",
+  "securedYield": {
+    "food": 3.5
+  },
+  "gatherYield": {
+    "food": 8
+  },
+  "raidRiskWhenSecured": 0.04,
+  "finds": [
+    {
+      "id": "barn_stores",
+      "text": "In einer verlassenen Scheune liegt noch Korn.",
+      "chance": 0.4,
+      "effects": {
+        "food": 10
+      }
+    }
+  ]
+}

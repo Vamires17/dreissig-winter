@@ -1,0 +1,7 @@
+{
+  "id": "tracker",
+  "displayName": "Spurenleser",
+  "description": "Mehr Funde beim Erkunden, sicherer Hinterhalt.",
+  "exploreFindBonus": 0.1,
+  "ambushTracker": true
+}

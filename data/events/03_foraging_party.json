@@ -1,0 +1,83 @@
+{
+  "id": "foraging_party",
+  "number": 3,
+  "title": "Fouragiertrupp",
+  "text": "Reiter einer Kriegspartei halten vor dem Lager. Ihr Quartiermeister verlangt Korn für das Regiment, und zwar sofort.",
+  "weight": 2,
+  "raidRiskWeight": 8,
+  "conditions": {
+    "minTurn": 2,
+    "cooldownTurns": 3
+  },
+  "options": [
+    {
+      "id": "hand_over",
+      "label": "Herausgeben",
+      "description": "−30 % Nahrung",
+      "effects": {
+        "foodPercent": -0.3
+      },
+      "resultText": "Die Reiter laden die Säcke auf und ziehen ab. Wenigstens hat niemand gebrannt."
+    },
+    {
+      "id": "hide",
+      "label": "Verstecken",
+      "description": "Glücksspiel: Gelingt es, verliert ihr nichts. Sonst −50 % Nahrung und −5 Moral. Der Kornspeicher hilft.",
+      "effects": {
+        "chance": {
+          "p": 0.45,
+          "bonus": {
+            "building": "granary",
+            "add": 0.3
+          },
+          "success": {
+            "text": "Die Reiter durchsuchen das Lager und finden nur leere Säcke."
+          },
+          "failure": {
+            "foodPercent": -0.5,
+            "morale": -5,
+            "text": "Sie finden das Versteck. Zur Strafe nehmen sie mehr als verlangt."
+          }
+        }
+      },
+      "resultText": ""
+    },
+    {
+      "id": "resist",
+      "label": "Wehren",
+      "description": "Glücksspiel: Gelingt es, +5 Moral. Sonst −40 % Nahrung, −2 Einwohner, −6 Moral. Der Verhau hilft.",
+      "effects": {
+        "chance": {
+          "p": 0.35,
+          "bonus": {
+            "building": "abatis",
+            "add": 0.35
+          },
+          "success": {
+            "morale": 5,
+            "text": "Hinter dem Verhau stehen Spieße. Die Reiter drehen ab."
+          },
+          "failure": {
+            "foodPercent": -0.4,
+            "population": -2,
+            "morale": -6,
+            "text": "Die Reiter brechen durch. Zwei der Euren kommen nicht wieder auf die Beine."
+          }
+        }
+      },
+      "resultText": ""
+    },
+    {
+      "id": "negotiate",
+      "label": "Verhandeln (Schriftkundig)",
+      "description": "−10 % Nahrung",
+      "requires": {
+        "leaderUnlock": "literate"
+      },
+      "effects": {
+        "foodPercent": -0.1
+      },
+      "resultText": "Mit Feder und gutem Wort handelt ihr die Forderung herunter und bekommt eine Quittung."
+    }
+  ]
+}

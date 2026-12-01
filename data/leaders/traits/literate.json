@@ -1,0 +1,8 @@
+{
+  "id": "literate",
+  "displayName": "Schriftkundig",
+  "description": "Zusätzliche Möglichkeiten in manchen Ereignissen.",
+  "eventUnlocks": [
+    "literate"
+  ]
+}

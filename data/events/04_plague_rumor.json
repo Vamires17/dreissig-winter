@@ -1,0 +1,40 @@
+{
+  "id": "plague_rumor",
+  "number": 4,
+  "title": "Pestgerücht",
+  "text": "Ein Wanderer berichtet, im Nachbardorf sei die Pest ausgebrochen. Dort liegen Kranke ohne Pflege.",
+  "weight": 1.5,
+  "conditions": {
+    "cooldownTurns": 6
+  },
+  "options": [
+    {
+      "id": "isolate",
+      "label": "Abschotten",
+      "description": "−4 Moral, kein Risiko",
+      "effects": {
+        "morale": -4
+      },
+      "resultText": "Ihr lasst niemanden mehr ins Lager. Die Angst bleibt."
+    },
+    {
+      "id": "help",
+      "label": "Helfen",
+      "description": "+5 Moral, aber Ansteckungsgefahr (−3 Einwohner)",
+      "effects": {
+        "morale": 5,
+        "chance": {
+          "p": 0.65,
+          "success": {
+            "text": "Ihr pflegt die Kranken, und keiner von euch erkrankt."
+          },
+          "failure": {
+            "population": -3,
+            "text": "Die Seuche kommt mit zurück. Drei sterben."
+          }
+        }
+      },
+      "resultText": ""
+    }
+  ]
+}

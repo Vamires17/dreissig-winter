@@ -1,0 +1,70 @@
+{
+  "male": [
+    "Hans",
+    "Jörg",
+    "Caspar",
+    "Melchior",
+    "Balthasar",
+    "Michel",
+    "Veit",
+    "Lorenz",
+    "Jacob",
+    "Matthes",
+    "Peter",
+    "Conrad"
+  ],
+  "female": [
+    "Barbara",
+    "Margaretha",
+    "Ursula",
+    "Anna",
+    "Elisabeth",
+    "Catharina",
+    "Magdalena",
+    "Dorothea"
+  ],
+  "surnames": [
+    "Schmidt",
+    "Bauer",
+    "Weber",
+    "Hoffmann",
+    "Krämer",
+    "Vogt",
+    "Möller",
+    "Kessler",
+    "Lang",
+    "Ziegler",
+    "Wagner",
+    "Fuchs"
+  ],
+  "femaleArchetypes": [
+    "sutler",
+    "smith_widow"
+  ],
+  "places": [
+    "Hohenrode",
+    "Kaltenbach",
+    "Eschwiese",
+    "Dornheim",
+    "Wolfsgrund",
+    "Rabenau",
+    "Birkenfeld",
+    "Steinbrück",
+    "Mühltal",
+    "Erlenhain",
+    "Krähenwinkel",
+    "Aschbach",
+    "Lindenhof",
+    "Wüstenroth",
+    "Grauwald",
+    "Hagenstein",
+    "Brandau",
+    "Fuchsloch",
+    "Tannenbühl",
+    "Moosbrunn",
+    "Schwarzach",
+    "Eichenried",
+    "Sankt Veit",
+    "Rotenbühl"
+  ]
+}

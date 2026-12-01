@@ -1,0 +1,29 @@
+{
+  "id": "forest",
+  "displayName": "Wald",
+  "description": "Holz, Wild und Pilze. Wölfe streifen umher.",
+  "icon": "♣",
+  "spawnWeight": 4,
+  "dangerMin": 2,
+  "dangerMax": 5,
+  "enemy": "Wölfe",
+  "securedYield": {
+    "material": 2,
+    "food": 1
+  },
+  "gatherYield": {
+    "material": 6,
+    "food": 4
+  },
+  "raidRiskWhenSecured": 0.03,
+  "finds": [
+    {
+      "id": "hidden_refugees",
+      "text": "Im Dickicht verstecken sich Flüchtlinge und schließen sich euch an.",
+      "chance": 0.25,
+      "effects": {
+        "population": 2
+      }
+    }
+  ]
+}

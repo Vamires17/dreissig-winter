@@ -1,0 +1,39 @@
+{
+  "foodPerPopulation": 0.6,
+  "firewoodPerPopulationWinter": 0.35,
+  "baseFoodStorage": 80,
+  "spoilageRate": 0.05,
+  "baseHousing": 24,
+  "baseWorkerSlots": {
+    "field": 8,
+    "wood": 4
+  },
+  "output": {
+    "foodPerFieldWorker": 1.0,
+    "woodPerWoodWorker": 1.2,
+    "buildPointsPerBuilder": 1
+  },
+  "defaultFirewoodShare": 0.3,
+  "standardBuildCrew": 3,
+  "growth": {
+    "chancePerTurn": 0.4,
+    "minMorale": 40,
+    "amount": 1
+  },
+  "hunger": {
+    "deficitPerDeath": 3,
+    "morale": -10
+  },
+  "cold": {
+    "deficitPerDeath": 2,
+    "morale": -8
+  },
+  "emigration": {
+    "perTurnBelowThreshold": 1
+  },
+  "equipmentUpgradeCost": [
+    6,
+    12,
+    20
+  ]
+}

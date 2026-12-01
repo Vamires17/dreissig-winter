@@ -1,0 +1,9 @@
+{
+  "id": "huts",
+  "displayName": "Hütten",
+  "description": "Mehr Wohnraum. Nur mit Wohnraum kann die Gemeinde wachsen.",
+  "materialCost": 12,
+  "buildTurns": 2,
+  "housing": 10,
+  "maxCount": 3
+}

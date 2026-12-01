@@ -1,0 +1,10 @@
+{
+  "id": "woodcutter",
+  "displayName": "Holzfällerhütte",
+  "description": "Mehr Plätze für Holzarbeiter.",
+  "materialCost": 8,
+  "buildTurns": 2,
+  "workerSlots": {
+    "wood": 5
+  }
+}

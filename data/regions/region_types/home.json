@@ -1,0 +1,10 @@
+{
+  "id": "home",
+  "displayName": "Lager",
+  "description": "Hier steht euer Lager.",
+  "icon": "⌂",
+  "spawnWeight": 0,
+  "dangerMin": 0,
+  "dangerMax": 0,
+  "enemy": "–"
+}

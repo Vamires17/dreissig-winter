@@ -1,0 +1,36 @@
+{
+  "id": "camp_quarrel",
+  "number": 8,
+  "title": "Streit im Lager",
+  "text": "Hunger und Angst entladen sich. Am Feuer fliegen Fäuste, es geht um Brot und um Schuld.",
+  "weight": 4,
+  "conditions": {
+    "moraleBelow": 40,
+    "cooldownTurns": 3
+  },
+  "options": [
+    {
+      "id": "rations",
+      "label": "Rationen erhöhen",
+      "description": "−8 Nahrung, +8 Moral",
+      "effects": {
+        "food": -8,
+        "morale": 8
+      },
+      "resultText": "Ein voller Magen schlichtet mehr als jede Predigt."
+    },
+    {
+      "id": "crack_down",
+      "label": "Durchgreifen",
+      "description": "−3 Moral, aber 3 Runden lang keine Abwanderung",
+      "effects": {
+        "morale": -3,
+        "setFlag": {
+          "id": "order",
+          "turns": 3
+        }
+      },
+      "resultText": "Die Rädelsführer müssen Holz hacken. Es wird still, aber nicht friedlich."
+    }
+  ]
+}

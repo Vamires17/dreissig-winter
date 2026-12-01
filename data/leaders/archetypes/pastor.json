@@ -1,0 +1,10 @@
+{
+  "id": "pastor",
+  "displayName": "Pfarrer",
+  "description": "Ohne Gemeinde, aber nicht ohne Glauben.",
+  "strengthMod": 0.9,
+  "preferredTraits": [
+    "pious",
+    "literate"
+  ]
+}

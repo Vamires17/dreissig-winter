@@ -1,0 +1,26 @@
+{
+  "id": "spoiled_stores",
+  "number": 2,
+  "title": "Verdorbene Vorräte",
+  "text": "Nässe und Mäusefraß haben einen Teil des Korns verdorben.",
+  "weight": 2,
+  "conditions": {
+    "minTurn": 3,
+    "cooldownTurns": 5
+  },
+  "options": [
+    {
+      "id": "ok",
+      "label": "Retten, was zu retten ist",
+      "description": "−15 % Nahrung (mit Kornspeicher nur die Hälfte)",
+      "effects": {
+        "foodPercent": -0.15,
+        "mitigatedBy": {
+          "building": "granary",
+          "factor": 0.5
+        }
+      },
+      "resultText": "Ihr siebt das Korn und werft weg, was schimmelt."
+    }
+  ]
+}

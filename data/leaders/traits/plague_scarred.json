@@ -1,0 +1,8 @@
+{
+  "id": "plague_scarred",
+  "displayName": "Pestnarbig",
+  "description": "Hat die Pest überlebt. Pestdörfer schaden dem Trupp nicht.",
+  "immunities": [
+    "plague"
+  ]
+}

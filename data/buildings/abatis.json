@@ -1,0 +1,8 @@
+{
+  "id": "abatis",
+  "displayName": "Verhau",
+  "description": "Palisade und Gräben. Schützt bei Überfällen und Fouragiertrupps.",
+  "materialCost": 20,
+  "buildTurns": 4,
+  "raidProtection": 0.4
+}

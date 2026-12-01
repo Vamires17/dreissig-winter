@@ -1,0 +1,31 @@
+{
+  "id": "early_frost",
+  "number": 6,
+  "title": "Frühe Kälte",
+  "text": "Über Nacht fällt Frost. Der Herbst ist noch nicht vorbei, doch ihr braucht Feuer.",
+  "weight": 3,
+  "conditions": {
+    "seasons": [
+      "autumn"
+    ],
+    "minTurn": 14,
+    "oncePerGame": true
+  },
+  "options": [
+    {
+      "id": "burn",
+      "label": "Feuer machen",
+      "description": "−6 Brennholz. Reicht das Holz nicht: −5 Moral, −1 Einwohner",
+      "effects": {
+        "firewoodCheck": {
+          "amount": 6,
+          "shortfall": {
+            "morale": -5,
+            "population": -1
+          }
+        }
+      },
+      "resultText": "Die Feuer brennen die ganze Nacht."
+    }
+  ]
+}

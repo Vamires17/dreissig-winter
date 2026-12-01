@@ -1,0 +1,10 @@
+{
+  "id": "schoolmaster",
+  "displayName": "Schulmeister",
+  "description": "Kann lesen, schreiben und rechnen.",
+  "strengthMod": 0.9,
+  "preferredTraits": [
+    "literate",
+    "cautious"
+  ]
+}

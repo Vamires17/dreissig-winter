@@ -1,0 +1,7 @@
+{
+  "id": "daredevil",
+  "displayName": "Draufgänger",
+  "description": "Mehr Stärke, aber mehr Verluste.",
+  "strengthMod": 1.15,
+  "lossMod": 1.3
+}

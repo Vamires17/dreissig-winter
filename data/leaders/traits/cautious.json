@@ -1,0 +1,6 @@
+{
+  "id": "cautious",
+  "displayName": "Vorsichtig",
+  "description": "Weniger Verluste im Kampf.",
+  "lossMod": 0.7
+}

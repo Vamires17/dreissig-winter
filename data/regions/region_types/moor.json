@@ -1,0 +1,28 @@
+{
+  "id": "moor",
+  "displayName": "Moor",
+  "description": "Wenig zu holen, aber ein sicheres Versteck.",
+  "icon": "~",
+  "spawnWeight": 2,
+  "dangerMin": 1,
+  "dangerMax": 2,
+  "enemy": "Irrlichter und Strauchdiebe",
+  "securedYield": {
+    "food": 0.5
+  },
+  "gatherYield": {
+    "food": 2,
+    "material": 2
+  },
+  "raidRiskWhenSecured": 0.0,
+  "finds": [
+    {
+      "id": "hideout",
+      "text": "Ihr findet einen trockenen Fleck mitten im Moor. Gut zu wissen.",
+      "chance": 0.5,
+      "effects": {
+        "morale": 2
+      }
+    }
+  ]
+}

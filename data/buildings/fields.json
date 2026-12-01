@@ -1,0 +1,10 @@
+{
+  "id": "fields",
+  "displayName": "Feldflur",
+  "description": "Gerodete Äcker. Mehr Plätze für Feldarbeiter. Im Winter kein Ertrag.",
+  "materialCost": 10,
+  "buildTurns": 2,
+  "workerSlots": {
+    "field": 6
+  }
+}

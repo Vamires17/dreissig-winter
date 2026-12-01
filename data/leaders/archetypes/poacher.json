@@ -1,0 +1,10 @@
+{
+  "id": "poacher",
+  "displayName": "Wilderer",
+  "description": "Kennt jeden Pfad im Wald.",
+  "strengthMod": 1.05,
+  "preferredTraits": [
+    "tracker",
+    "local"
+  ]
+}

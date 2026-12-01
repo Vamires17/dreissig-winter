@@ -1,0 +1,31 @@
+{
+  "id": "refugees_at_gate",
+  "number": 1,
+  "title": "Vertriebene am Tor",
+  "text": "Eine Handvoll Menschen steht am Rand des Lagers. Ihr Dorf wurde gebrandschatzt, sie haben nichts als die Kleider am Leib.",
+  "weight": 3,
+  "conditions": {
+    "cooldownTurns": 4
+  },
+  "options": [
+    {
+      "id": "accept",
+      "label": "Aufnehmen",
+      "description": "+4 Einwohner, −8 Nahrung",
+      "effects": {
+        "population": 4,
+        "food": -8
+      },
+      "resultText": "Ihr rückt zusammen. Vier neue Seelen, vier neue Mäuler."
+    },
+    {
+      "id": "reject",
+      "label": "Abweisen",
+      "description": "−5 Moral",
+      "effects": {
+        "morale": -5
+      },
+      "resultText": "Sie ziehen weiter. Niemand spricht an diesem Abend viel."
+    }
+  ]
+}

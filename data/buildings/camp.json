@@ -1,0 +1,8 @@
+{
+  "id": "camp",
+  "displayName": "Lagerplatz",
+  "description": "Euer Lager: Feuerstelle, Karren und Zeltbahnen. Bietet etwas Wohnraum und Arbeitsplätze.",
+  "buildable": false,
+  "materialCost": 0,
+  "buildTurns": 1
+}

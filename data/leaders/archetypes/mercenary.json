@@ -1,0 +1,11 @@
+{
+  "id": "mercenary",
+  "displayName": "Abgedankter Söldner",
+  "description": "Hat zu vielen Herren gedient und keinem lange.",
+  "strengthMod": 1.15,
+  "preferredTraits": [
+    "veteran",
+    "daredevil",
+    "branded"
+  ]
+}

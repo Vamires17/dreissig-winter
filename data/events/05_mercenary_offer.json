@@ -1,0 +1,43 @@
+{
+  "id": "mercenary_offer",
+  "number": 5,
+  "title": "Abgedankter Söldner",
+  "text": "Ein Mann mit Narben und rostigem Harnisch bietet seine Dienste an. Er will satt werden, sonst nichts.",
+  "weight": 1.5,
+  "conditions": {
+    "minTurn": 2,
+    "oncePerGame": true
+  },
+  "options": [
+    {
+      "id": "accept",
+      "label": "Annehmen",
+      "description": "Neuer Anführer, −12 Nahrung",
+      "effects": {
+        "addLeader": "mercenary",
+        "food": -12
+      },
+      "resultText": "Er setzt sich ans Feuer und isst für zwei."
+    },
+    {
+      "id": "reject",
+      "label": "Ablehnen",
+      "description": "Keine Folgen",
+      "effects": {},
+      "resultText": "Er spuckt aus und zieht weiter."
+    },
+    {
+      "id": "contract",
+      "label": "Vertrag aufsetzen (Schriftkundig)",
+      "description": "Neuer Anführer, −6 Nahrung",
+      "requires": {
+        "leaderUnlock": "literate"
+      },
+      "effects": {
+        "addLeader": "mercenary",
+        "food": -6
+      },
+      "resultText": "Schwarz auf weiß: halber Sold, volle Treue."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "seasons": {
+    "spring": {
+      "displayName": "Frühling",
+      "description": "Normale Erträge, die Gemeinde kann wachsen.",
+      "fieldYield": 1.0,
+      "dangerMod": 1.0,
+      "gatherMod": 1.0,
+      "squadFoodMod": 1.0,
+      "needsFirewood": false,
+      "eventWeightMods": {},
+      "moralePerTurn": 0
+    },
+    "summer": {
+      "displayName": "Sommer",
+      "description": "Mehr Feldertrag. Die Pestgefahr steigt.",
+      "fieldYield": 1.3,
+      "dangerMod": 1.0,
+      "gatherMod": 1.0,
+      "squadFoodMod": 1.0,
+      "needsFirewood": false,
+      "eventWeightMods": {
+        "plague_rumor": 2.0
+      },
+      "moralePerTurn": 0
+    },
+    "autumn": {
+      "displayName": "Herbst",
+      "description": "Ernte: viel Feldertrag, Sammeln lohnt sich. Heere suchen Wintervorräte.",
+      "fieldYield": 1.5,
+      "dangerMod": 1.1,
+      "gatherMod": 1.5,
+      "squadFoodMod": 1.0,
+      "needsFirewood": false,
+      "eventWeightMods": {
+        "foraging_party": 2.0
+      },
+      "moralePerTurn": 0
+    },
+    "winter": {
+      "displayName": "Winter",
+      "description": "Kein Feldertrag. Brennholz wird verbraucht, Trupps brauchen mehr Nahrung, die Gefahr steigt. Die Kälte drückt auf die Moral.",
+      "fieldYield": 0.0,
+      "dangerMod": 1.3,
+      "gatherMod": 0.6,
+      "squadFoodMod": 1.5,
+      "needsFirewood": true,
+      "eventWeightMods": {},
+      "moralePerTurn": -3
+    }
+  }
+}

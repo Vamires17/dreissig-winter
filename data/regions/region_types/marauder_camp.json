@@ -1,0 +1,28 @@
+{
+  "id": "marauder_camp",
+  "displayName": "Marodeurslager",
+  "description": "Versprengte Söldner haben sich hier festgesetzt. Gefährlich, aber voller Beute.",
+  "icon": "⚔",
+  "spawnWeight": 1.5,
+  "dangerMin": 6,
+  "dangerMax": 9,
+  "enemy": "Marodeure",
+  "securedYield": {
+    "food": 1
+  },
+  "gatherYield": {
+    "food": 12,
+    "material": 8
+  },
+  "raidRiskWhenSecured": -0.05,
+  "finds": [
+    {
+      "id": "prisoners",
+      "text": "Gefangene der Marodeure bitten um Aufnahme.",
+      "chance": 0.5,
+      "effects": {
+        "population": 3
+      }
+    }
+  ]
+}

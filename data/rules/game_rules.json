@@ -1,0 +1,59 @@
+{
+  "totalTurns": 24,
+  "turnsPerSeason": 6,
+  "start": {
+    "population": 20,
+    "food": 40,
+    "material": 20,
+    "firewood": 10,
+    "morale": 60
+  },
+  "startLeaders": 3,
+  "eventChancePerTurn": 0.45,
+  "defeat": {
+    "moraleThreshold": 20,
+    "moraleTurnsInRow": 3
+  },
+  "score": {
+    "perPopulation": 3,
+    "perSecuredRegion": 8,
+    "perLivingLeader": 10,
+    "perMoralePoint": 0.5
+  },
+  "ranks": [
+    {
+      "id": "scattered",
+      "name": "Versprengt",
+      "minScore": 0
+    },
+    {
+      "id": "survived",
+      "name": "Überlebt",
+      "minScore": 80
+    },
+    {
+      "id": "settled",
+      "name": "Gefestigt",
+      "minScore": 130
+    },
+    {
+      "id": "rising",
+      "name": "Aufstrebend",
+      "minScore": 180
+    }
+  ],
+  "map": {
+    "regionsMin": 15,
+    "regionsMax": 20,
+    "gridCols": 5,
+    "gridRows": 4,
+    "width": 1000,
+    "height": 700,
+    "jitter": 0.28,
+    "extraEdgeChance": 0.3,
+    "diagonalChance": 0.15,
+    "highwayMin": 2,
+    "highwayMax": 4,
+    "minDeserted": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "branded",
+  "displayName": "Gebrandmarkt",
+  "description": "Stärker im Hinterhalt. Kehrt er verwundet heim, sinkt die Moral.",
+  "ambushStrengthMod": 1.25,
+  "woundedReturnMorale": -3
+}

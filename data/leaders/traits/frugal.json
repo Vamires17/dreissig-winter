@@ -1,0 +1,6 @@
+{
+  "id": "frugal",
+  "displayName": "Hungerleider",
+  "description": "Der Trupp braucht weniger Nahrung.",
+  "foodUpkeepMod": 0.5
+}
