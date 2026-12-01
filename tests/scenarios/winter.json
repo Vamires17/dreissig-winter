@@ -1,0 +1,51 @@
+{
+  "description": "Start in Runde 18, Brennholzmangel führt zu Kälte-Folgen",
+  "seed": 7,
+  "steps": [
+    {
+      "do": "new_game"
+    },
+    {
+      "do": "debug",
+      "action": "set_turn",
+      "value": 18
+    },
+    {
+      "do": "debug",
+      "action": "set_resource",
+      "key": "firewood",
+      "value": 0
+    },
+    {
+      "do": "debug",
+      "action": "set_resource",
+      "key": "food",
+      "value": 200
+    },
+    {
+      "do": "set_firewood_share",
+      "value": 0
+    },
+    {
+      "do": "end_turn",
+      "keepReport": true
+    },
+    {
+      "do": "expect",
+      "what": "report_contains",
+      "value": "Erfroren"
+    },
+    {
+      "do": "expect",
+      "what": "report_contains",
+      "value": "Kälte"
+    },
+    {
+      "do": "screenshot",
+      "name": "winter_report"
+    },
+    {
+      "do": "close_report"
+    }
+  ]
+}

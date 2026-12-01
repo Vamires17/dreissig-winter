@@ -3,15 +3,48 @@
 > System-Map und Technik-Entscheidungen. Nach jedem Meilenstein aktualisieren.
 > Quelle: Entwicklungsplan, Abschnitt 4 (Stand 30.11.2026).
 
-## Stand nach Phase 0
+## Stand: erste spielbare Version (01.12.2026, Spec 1.4, Schritte 1–9)
+
+### System-Map
+```
+data/*.json ──► src/core/data-loader.ts (zod) ──► GameData (nur lesen)
+                                                     │
+src/app/store.ts ── Befehle ──► src/core/game.ts ────┤  createGame, setJob, startConstruction,
+   ▲   (useGame)                                     │  deploySquad, orderSquad, upgradeEquipment,
+   │                                                 │  chooseEventOption, endTurn
+src/ui/*.tsx ◄── liest Zustand ── GameState (JSON)   │
+                                                     ▼
+                        src/core/turn/turn-resolver.ts (feste Reihenfolge, Spec 3.2)
+                          a) squads/squads.ts + combat/auto-resolver.ts
+                          b–f) economy/economy.ts
+                          g) Zähler, Heilung, score.ts, events/events.ts (nächstes Ereignis)
+sim/ (Bots) ──► nur über src/core/game.ts
+```
+
 | Modul | Datei | Status |
 |---|---|---|
-| Zufall | `src/core/rng.ts` | ✅ seedbar, getestet |
-| Event-Bus | `src/app/event-bus.ts` | ✅ typisiert, getestet |
-| Spielzustand | `src/app/game-state.ts` | ✅ Gerüst (Seed, Start) |
-| UI | `src/ui/App.tsx` | ✅ Graybox-Startbildschirm |
-| Reinheits-Wächter | `tests/unit/core-purity.test.ts` | ✅ prüft `src/core/` |
-| Daten, Wirtschaft, Karte, Trupps, Kampf, Ereignisse, Runden | – | ⏳ Spec-Schritte 1–7 |
+| Daten + Schemas | `src/core/schemas/`, `src/core/data-loader.ts`, `data/` | ✅ inkl. Querverweis-Prüfung |
+| Zufall | `src/core/rng.ts` | ✅ einzige Zufallsquelle in core, Zustand im GameState |
+| Kalender | `src/core/calendar.ts` | ✅ Runde → Datum, Jahreszeiten |
+| Karte | `src/core/world/map-generator.ts` | ✅ 15–20 Regionen, Heerstraßen-Kette, Wüstung garantiert |
+| Wirtschaft | `src/core/economy/economy.ts` | ✅ Produktion, Bau, Verbrauch, Moral, Bevölkerung |
+| Trupps | `src/core/squads/squads.ts` | ✅ Aktionen, Heerstraßen-Doppelschritt, Sammeln pro Jahreszeit, Pest |
+| Kampf | `src/core/combat/auto-resolver.ts` | ✅ Stärke, Prognose, 4 Ergebnisse, Todesschwelle, Erfahrung, Chronik |
+| Ereignisse | `src/core/events/events.ts`, `data/events/` | ✅ 8 Ereignisse, Effekt-DSL (`EffectSet`) |
+| Runde | `src/core/turn/turn-resolver.ts` | ✅ Reihenfolge per Test geprüft |
+| Befehle | `src/core/game.ts` | ✅ alle Spieleraktionen mit Prüfung |
+| UI | `src/ui/` | ✅ Leiste, SVG-Karte, Siedlung, Trupps, Ereignis, Bericht, Partieende, Tooltips |
+| Dev | `src/ui/DevTools.tsx` (`?dev=1`) | ✅ Debug-Panel, Raster A1–H12, `window.__dw` für Szenarien |
+| Bots + Simulation | `sim/` | ✅ passiv / gierig / ausgewogen, Zielkorridor erreicht |
+| Anachronismen | `tools/check-anachronisms.ts` | ✅ ohne Treffer |
+| Tests | `tests/unit` (Vitest), `tests/e2e` (Playwright) | ✅ 181 Unit-Tests, 3 Szenarien + 2 Browser-Tests |
+
+### Bekannte Vereinfachungen (bewusst, für Phase 2 vormerken)
+- Ereignis 8 „Durchgreifen“: statt einer Ordnungs-Ressource 3 Runden keine Abwanderung.
+- Ereignis 3 „Wehren“: Glücksspiel mit Verhau-Bonus statt echtem Kampf.
+- Gesicherte Regionen liefern Ertrag × `gatherMod` der Jahreszeit.
+- Kartengröße, Gitter und Kantenwahrscheinlichkeiten stehen in `game_rules.json` → `map`.
+- Ausrüstungsstufen ergeben sich aus der Länge von `equipmentUpgradeCost`.
 
 ## Technik-Stack
 

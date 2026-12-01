@@ -12,8 +12,19 @@ test("Startseite lädt, Partie startet mit Seed aus der Adresse", async ({ page 
   await page.screenshot({ path: "tests/out/start.png" });
 
   await page.getByTestId("new-game").click();
-  await expect(page.getByTestId("seed-info")).toContainText("Seed 42");
+  await expect(page.getByTestId("date")).toHaveText("1. Hälfte März 1635");
+  await expect(page.getByTestId("map")).toBeVisible();
   await page.screenshot({ path: "tests/out/start-after-click.png" });
 
   expect(consoleErrors).toEqual([]);
+});
+
+test("Jeder Wert in der Leiste hat einen Tooltip", async ({ page }) => {
+  await page.goto("./?seed=42");
+  await page.getByTestId("new-game").click();
+  for (const id of ["population", "food", "material", "firewood", "morale"]) {
+    const value = page.getByTestId(`res-${id}`);
+    await value.hover();
+    await expect(page.locator(".tip:hover > .tip-box").first()).toBeVisible();
+  }
 });

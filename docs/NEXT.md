@@ -1,47 +1,34 @@
 # Übergabe an Claude Code
 
-> **Stand:** 01.12.2026 · Phase 0 erledigt (Gerüst, Tests grün). Nächster Schritt: **Spec-Schritt 1**.
+> **Stand:** 01.12.2026 · **Erste spielbare Version** (Spec 1.4, Schritte 1–9 umgesetzt). Nächster Schritt: **Schritt 10 – selbst spielen, Spaß-Gate**.
 
 ## Status
 | Bereich | Stand |
 |---|---|
-| Phase 0 | ✅ Vite + React + TS (strict), Vitest, Playwright, zod, Rng, EventBus, GameState, Pages-Workflow |
-| Tests | ✅ `npm run typecheck`, `npm test` (12), `npm run test:e2e` (1) grün am 30.11.2026 |
-| Offene Designfragen | ✅ alle entschieden (Spec 1.4, Abschnitt 9) |
-| Plausibilität 1635 | ✅ geprüft (Konzept 11.1) |
-| GitHub-Repo + Pages | ⏳ noch anzulegen (siehe unten) |
+| Spiellogik (Schritte 1–7) | ✅ Daten, Wirtschaft, Karte, Trupps, Kampf, Ereignisse, Rundenauflösung |
+| UI (Schritt 8) | ✅ Graybox im Browser, Tooltips, Rundenbericht, Kampf-Prognose |
+| Verifikation (Schritt 9) | ✅ 3 Szenarien mit Screenshots, Konsolen-Check, Debug-Panel, Raster |
+| Tests | ✅ `npm run typecheck`, `npm test` (181), `npm run test:e2e` (5) |
+| Simulation | ✅ passiv 62 %, gierig 30 %, ausgewogen 79 % (200 Partien, Zielkorridor erreicht) → `docs/playtest/sim-2026-12-01.md` |
+| Anachronismus-Prüfung | ✅ keine Treffer |
+| GitHub | ✅ öffentlich: https://github.com/Vamires17/dreissig-winter |
+| Test-Link | https://vamires17.github.io/dreissig-winter/ (GitHub Pages, baut bei jedem Push auf `main`) |
 | Markenprüfung „Dreißig Winter“ | ⏳ vor dem ersten Devlog |
 
-## Einmalig einrichten (Windows, PowerShell im Projektordner)
-```powershell
-npm install
-npx playwright install chromium
-npm run typecheck; npm test; npm run test:e2e
-```
-GitHub (falls `gh` installiert und angemeldet):
-```powershell
-gh repo create dreissig-winter --private --source . --remote origin --push
-```
-Danach im Repo unter *Settings → Pages → Source* „GitHub Actions“ wählen.
-*Hinweis: GitHub Pages für private Repos braucht je nach GitHub-Plan ein Bezahl-Abo. Sonst das Repo öffentlich machen oder für Tests zunächst lokal spielen.*
+## Offen in der Spec (Abschnitt 6)
+- Eine komplette Partie von Hand im Browser spielen (Bots schaffen es, ein Mensch noch nicht geprüft).
+- Test-Link nach dem ersten Deploy prüfen.
 
-## Claude Code starten
-```powershell
-claude
-```
+## Nächste Schritte
+1. **Selbst 3 Partien spielen** (Test-Link oder `npm run dev`). Notizen in `docs/playtest/open.md` (Format: Datum · Seed · Beobachtung · Vorschlag). Der Seed steht im Partieende-Dialog und mit `?dev=1` im Debug-Panel.
+2. **2–3 Testspieler** je eine Partie spielen lassen (Link schicken).
+3. **Spaß-Gate** (Spec, Abschnitt 7) auswerten → ADR 0002 (Engine) und Entscheidung über Phase 2.
+4. Danach Balancing anhand der Notizen: nur Werte in `data/` ändern, dann `npm run sim`.
 
-## Prompt für Spec-Schritt 1 (in Claude Code einfügen)
-> Lies CLAUDE.md, docs/NEXT.md, docs/specs/strategy-mvp.md und docs/Konzept-Dreissigjaehriger-Krieg.md (nur als Hintergrund, nicht umsetzen). Prüfe zuerst, ob `npm run typecheck`, `npm test` und `npm run test:e2e` grün sind. Setze dann nur Schritt 1 aus Abschnitt 8 der Spec um: zod-Schemas in src/core/schemas/ für alle Regeldateien und Datentypen aus Abschnitt 5 (inklusive squad_rules.json mit Heerstraßen-Bewegung, Sammeln pro Jahreszeit und Erfahrungsstufen aus 3.7), JSON-Dateien mit den Startwerten aus der Spec in data/, inklusive scenario.json (Startjahr 1635, Startmonat März), und einen data-loader, der in Node und im Browser funktioniert. Schreibe Vitest-Tests, die alle Dateien laden und gegen die Schemas prüfen. Stell mir zuerst Fragen zu Unklarheiten, dann zeig den Plan im Plan Mode. Baue noch keine Spiellogik. Aktualisiere am Ende docs/NEXT.md und docs/ARCHITECTURE.md.
+## Prompt für die nächste Claude-Code-Session (nach den Playtests)
+> Lies CLAUDE.md, docs/NEXT.md und docs/playtest/open.md. Sortiere die Playtest-Notizen nach Wirkung und Aufwand und schlage Änderungen vor: zuerst Werte in data/, dann UI-Klarheit, dann Mechanik. Ändere nichts, bevor ich den Plan freigegeben habe. Nach Änderungen: typecheck, Tests, Simulation (Zielkorridor) und Anachronismus-Prüfung laufen lassen und docs/NEXT.md aktualisieren.
 
-## Danach (Spec, Abschnitt 8)
-2. `src/core/economy` + `src/core/turn` inkl. Kalender
-3. Bot *passiv* + erste Simulation
-4. `src/core/world` (Kartengenerator mit Heerstraße)
-5. `src/core/squads` + `src/core/combat`
-6. Bots *gierig* und *ausgewogen*, 200 Partien
-7. `src/core/events` + Anachronismus-Prüfung
-8. Graybox-UI
-9. Playwright-Szenarien, Dev-Grid, Test-Link
-10. Partie spielen → Spaß-Gate → ADR 0002
-
-**Regel:** Eine Session pro Schritt. Nach jedem Schritt `docs/NEXT.md` aktualisieren, damit die nächste Session (oder Claude im Chat) den Stand kennt.
+## Bedienung (Kurzfassung)
+- **Siedlung:** Leute auf Feld, Holz, Bau verteilen. Bau beginnen, dann Bauarbeiter einteilen. Brennholz-Anteil vor dem Winter erhöhen.
+- **Trupps:** Anführer und Größe wählen, ausrücken. Ziehen (auf der Heerstraße bis zu 2 Regionen), erkunden, sammeln, sichern, heimkehren. Ein Befehl pro Runde.
+- **Debug:** `?dev=1` an die Adresse hängen. `?seed=42` für eine reproduzierbare Partie.

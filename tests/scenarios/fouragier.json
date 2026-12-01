@@ -1,0 +1,101 @@
+{
+  "description": "Ereignis 3 mit allen Optionen, mit und ohne Kornspeicher",
+  "seed": 3,
+  "steps": [
+    {
+      "do": "new_game"
+    },
+    {
+      "do": "debug",
+      "action": "event",
+      "value": "foraging_party"
+    },
+    {
+      "do": "screenshot",
+      "name": "fouragier_dialog"
+    },
+    {
+      "do": "expect",
+      "what": "option_disabled_unless_literate",
+      "value": "negotiate"
+    },
+    {
+      "do": "choose",
+      "option": "hand_over"
+    },
+    {
+      "do": "expect",
+      "what": "text_visible",
+      "value": "Die Reiter laden"
+    },
+    {
+      "do": "close_event"
+    },
+    {
+      "do": "debug",
+      "action": "event",
+      "value": "foraging_party"
+    },
+    {
+      "do": "choose",
+      "option": "hide"
+    },
+    {
+      "do": "close_event"
+    },
+    {
+      "do": "debug",
+      "action": "event",
+      "value": "foraging_party"
+    },
+    {
+      "do": "choose",
+      "option": "resist"
+    },
+    {
+      "do": "close_event"
+    },
+    {
+      "do": "debug",
+      "action": "add_building",
+      "value": "granary"
+    },
+    {
+      "do": "debug",
+      "action": "event",
+      "value": "foraging_party"
+    },
+    {
+      "do": "choose",
+      "option": "hide"
+    },
+    {
+      "do": "screenshot",
+      "name": "fouragier_hide_with_granary"
+    },
+    {
+      "do": "close_event"
+    },
+    {
+      "do": "debug",
+      "action": "make_literate"
+    },
+    {
+      "do": "debug",
+      "action": "event",
+      "value": "foraging_party"
+    },
+    {
+      "do": "choose",
+      "option": "negotiate"
+    },
+    {
+      "do": "expect",
+      "what": "text_visible",
+      "value": "Quittung"
+    },
+    {
+      "do": "close_event"
+    }
+  ]
+}

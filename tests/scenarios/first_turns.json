@@ -1,0 +1,83 @@
+{
+  "description": "3 Runden mit Bau, Erkunden und Sichern, jeweils mit Screenshot",
+  "seed": 2,
+  "steps": [
+    {
+      "do": "new_game"
+    },
+    {
+      "do": "screenshot",
+      "name": "first_turns_0_start"
+    },
+    {
+      "do": "build",
+      "building": "fields"
+    },
+    {
+      "do": "tab",
+      "tab": "squads"
+    },
+    {
+      "do": "deploy",
+      "squad": "t1",
+      "size": 6
+    },
+    {
+      "do": "move_to_neighbor",
+      "squad": "t1"
+    },
+    {
+      "do": "end_turn"
+    },
+    {
+      "do": "screenshot",
+      "name": "first_turns_1"
+    },
+    {
+      "do": "order",
+      "squad": "t1",
+      "order": "explore"
+    },
+    {
+      "do": "end_turn"
+    },
+    {
+      "do": "expect",
+      "what": "squad_region_state",
+      "squad": "t1",
+      "value": [
+        "explored",
+        "secured"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "first_turns_2"
+    },
+    {
+      "do": "order",
+      "squad": "t1",
+      "order": "secure"
+    },
+    {
+      "do": "end_turn"
+    },
+    {
+      "do": "expect",
+      "what": "turn",
+      "value": 3
+    },
+    {
+      "do": "expect",
+      "what": "squad_region_state",
+      "squad": "t1",
+      "value": [
+        "secured"
+      ]
+    },
+    {
+      "do": "screenshot",
+      "name": "first_turns_3"
+    }
+  ]
+}

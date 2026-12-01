@@ -52,11 +52,11 @@ export function createGame(data: GameData, seed: number): GameState {
     s.squads.push({ id: `t${i}`, leaderId: null, size: 0, equipment: 0, location: null, lastLocation: null, order: null, upgrading: false });
   }
 
-  // Sinnvolle Startverteilung: Felder und Holz voll, Rest baut
+  // Startverteilung: Felder und Holz voll, der Rest ist untätig, bis ein Bau beginnt
   const slots = workerSlots(data, s);
   s.jobs.field = Math.min(slots.field, s.population);
   s.jobs.wood = Math.min(slots.wood, s.population - s.jobs.field);
-  s.jobs.build = Math.max(0, s.population - s.jobs.field - s.jobs.wood);
+  s.jobs.build = 0;
 
   s.rngState = rng.getState();
   return s;
@@ -159,7 +159,7 @@ export function upgradeEquipment(data: GameData, s: GameState, squadId: string):
   if (!squad) return "Unbekannter Trupp.";
   if (squad.leaderId) return "Ausrüstung nur im Lager verbessern.";
   if (squad.upgrading) return "Wird schon verbessert.";
-  if (squad.equipment >= 3) return "Beste Ausrüstung erreicht.";
+  if (squad.equipment >= data.rules.economy.equipmentUpgradeCost.length) return "Beste Ausrüstung erreicht.";
   const cost = data.rules.economy.equipmentUpgradeCost[squad.equipment] ?? Infinity;
   if (s.resources.material < cost) return `Zu wenig Material (${cost} nötig).`;
   s.resources.material -= cost;

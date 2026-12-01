@@ -64,7 +64,7 @@ export function resolveTurn(data: GameData, s: GameState, trace?: (step: (typeof
   for (const q of s.squads) {
     if (q.upgrading) {
       q.upgrading = false;
-      q.equipment = Math.min(3, q.equipment + 1);
+      q.equipment = Math.min(data.rules.economy.equipmentUpgradeCost.length, q.equipment + 1);
       addEntry(entries, "squad", `Ausrüstung von Trupp ${q.id.toUpperCase()} verbessert (Stufe ${q.equipment}).`);
     }
   }

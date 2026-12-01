@@ -1,12 +1,18 @@
-/* Graybox. Farben nur grob in Richtung Ruß und Papier, keine Endgrafik. */
+/* Graybox. Farben grob in Richtung Ruß und Papier, keine Endgrafik. */
 :root {
   --paper: #e9e4d8;
+  --paper-2: #ded7c6;
+  --paper-3: #cfc6b0;
   --ink: #1e1b17;
   --soot: #3a352e;
   --muted: #6e665a;
   --blood: #7a1f1a;
+  --torch: #b5651d;
+  --plague: #a8932c;
+  --green: #3f5d2e;
+  --road: #7b5a36;
 
-  font: 16px/1.5 Georgia, "Times New Roman", serif;
+  font: 15px/1.45 Georgia, "Times New Roman", serif;
   color: var(--ink);
   background: var(--paper);
 }
@@ -20,7 +26,727 @@ body {
   min-height: 100vh;
 }
 
-.start {
+h1,
+h2,
+h3,
+h4 {
+  font-weight: normal;
+  margin: 0 0 0.4rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--paper-3);
+  padding-bottom: 0.15rem;
+  margin-top: 0.8rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+button:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.small {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.82rem;
+}
+
+button.primary {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1.4rem;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--blood);
+  border-color: var(--blood);
+}
+
+button.active {
+  background: var(--soot);
+  color: var(--paper);
+}
+
+select,
+input {
+  font: inherit;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small-text {
+  font-size: 0.85rem;
+}
+
+.up {
+  color: var(--green);
+}
+
+.down,
+.warn-text {
+  color: var(--blood);
+}
+
+/* ---------- Tooltip ---------- */
+.tip {
+  position: relative;
+  cursor: help;
+  outline: none;
+}
+
+.tip-box {
+  display: none;
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: 320px;
+  padding: 0.5rem 0.65rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
+  white-space: normal;
+  font-weight: normal;
+  text-align: left;
+}
+
+.tip:hover > .tip-box,
+.tip:focus-visible > .tip-box {
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  min-width: 1200px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 1rem;
+  background: var(--soot);
+  color: var(--paper);
+}
+
+.topbar .tip-box {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.date {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.date [data-testid="date"] {
+  font-size: 1.15rem;
+}
+
+.season,
+.turn {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-left: 0.6rem;
+}
+
+.resources {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.res {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.res .tip-box {
+  left: auto;
+  right: 0;
+}
+
+.res-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.res-value {
+  font-size: 1.05rem;
+}
+
+.res.warn .res-value {
+  color: #ff9a8a;
+}
+
+.trend {
+  font-size: 0.75rem;
+}
+
+.topbar .trend.up {
+  color: #a8d08d;
+}
+
+.topbar .trend.down {
+  color: #ff9a8a;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  min-height: 0;
+}
+
+.side {
+  border-left: 2px solid var(--ink);
+  overflow-y: auto;
+  padding: 0.6rem 0.9rem 1rem;
+  background: var(--paper);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.tabs button {
+  flex: 1;
+}
+
+.bottombar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 1rem;
+  border-top: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.warnings {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--blood);
+}
+
+.warnings li::before {
+  content: "⚠ ";
+}
+
+.error {
+  color: var(--paper);
+  background: var(--blood);
+  padding: 0.2rem 0.6rem;
+}
+
+.end-turn {
+  min-width: 170px;
+}
+
+/* ---------- Karte ---------- */
+.map-wrap {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.map {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.map-bg {
+  fill: var(--paper-2);
+}
+
+.edge {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+.edge.highway {
+  stroke: var(--road);
+  stroke-width: 9;
+  stroke-dasharray: none;
+  opacity: 0.85;
+}
+
+.node-fog {
+  fill: var(--paper-3);
+  opacity: 0.6;
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node-circle {
+  fill: var(--paper);
+  stroke: var(--soot);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.node.explored .node-circle {
+  stroke-dasharray: none;
+  fill: #f3efe4;
+}
+
+.node.secured .node-circle {
+  stroke-dasharray: none;
+  fill: #dde3cc;
+  stroke: var(--green);
+  stroke-width: 3;
+}
+
+.node.home .node-circle {
+  fill: var(--soot);
+  stroke: var(--ink);
+}
+
+.node.home .node-icon {
+  fill: var(--paper);
+}
+
+.node.highway .node-circle {
+  stroke: var(--road);
+  stroke-width: 3.5;
+}
+
+.node.plague_village .node-icon {
+  fill: var(--plague);
+}
+
+.node.marauder_camp .node-icon {
+  fill: var(--blood);
+}
+
+.node.selected .node-circle {
+  stroke: var(--blood);
+  stroke-width: 4;
+}
+
+.target-ring {
+  fill: none;
+  stroke: var(--torch);
+  stroke-width: 3;
+  stroke-dasharray: 3 4;
+}
+
+.node-icon {
+  font-size: 22px;
+  text-anchor: middle;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.node-name {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.node-danger {
+  font-size: 13px;
+  fill: var(--blood);
+  font-weight: bold;
+}
+
+.node-seal {
+  font-size: 16px;
+  fill: var(--green);
+  font-weight: bold;
+}
+
+.squad-marker {
+  cursor: pointer;
+}
+
+.squad-marker path {
+  fill: var(--blood);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.squad-marker.selected path {
+  fill: var(--torch);
+}
+
+.squad-marker text {
+  fill: var(--paper);
+  font-size: 14px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-legend {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sw.highway {
+  display: inline-block;
+  width: 22px;
+  height: 6px;
+  background: var(--road);
+  vertical-align: middle;
+}
+
+.legend-item.hint {
+  color: var(--torch);
+}
+
+/* ---------- Panels ---------- */
+.region-info {
+  background: var(--paper-2);
+  padding: 0.5rem 0.7rem;
+  min-height: 4.5rem;
+}
+
+.region-info .facts {
+  margin: 0.2rem 0 0.3rem;
+  padding-left: 1.1rem;
+}
+
+.jobs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jobs td {
+  padding: 0.18rem 0.2rem;
+}
+
+.jobs .out {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.stepper button {
+  padding: 0 0.5rem;
+}
+
+.stepper span {
+  min-width: 1.6rem;
+  text-align: center;
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.share input {
+  flex: 1;
+}
+
+.construction {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.construction progress {
+  flex: 1;
+}
+
+.buildings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.buildings li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.15rem 0;
+  border-bottom: 1px dotted var(--paper-3);
+}
+
+.b-count {
+  color: var(--green);
+}
+
+.squad-card {
+  border: 1.5px solid var(--soot);
+  padding: 0.4rem 0.6rem 0.5rem;
+  margin: 0.6rem 0;
+}
+
+.squad-card h2 {
+  margin-top: 0;
+  border: none;
+}
+
+.squad-card.selected {
+  border-color: var(--torch);
+  box-shadow: 0 0 0 2px var(--torch);
+}
+
+.squad-card p {
+  margin: 0.25rem 0;
+}
+
+.deploy {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tactic {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-size: 0.88rem;
+  flex-wrap: wrap;
+}
+
+.tactic label.disabled {
+  opacity: 0.45;
+}
+
+.orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.35rem 0;
+}
+
+.move {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.prognosis b {
+  color: var(--blood);
+}
+
+.current-order {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.leaders {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.leaders li {
+  padding: 0.2rem 0;
+}
+
+.trait,
+.level,
+.health,
+.dead-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0 0.3rem;
+  margin-right: 0.2rem;
+  border: 1px solid var(--muted);
+}
+
+.health {
+  border-color: var(--blood);
+  color: var(--blood);
+}
+
+.dead-tag {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.leader.dead b {
+  text-decoration: line-through;
+}
+
+/* ---------- Dialoge ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(20 18 15 / 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--paper);
+  border: 3px double var(--ink);
+  padding: 1.2rem 1.5rem;
+  width: min(720px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+}
+
+.modal h2 {
+  font-size: 1.4rem;
+  border: none;
+}
+
+.event-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.event-text,
+.chronicle {
+  font-style: italic;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.options button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.1rem;
+}
+
+.options button span {
+  font-size: 0.85rem;
+}
+
+.event-result {
+  border-left: 3px solid var(--blood);
+  padding-left: 0.7rem;
+}
+
+.combat {
+  display: flex;
+  gap: 1rem;
+  border: 1.5px solid var(--soot);
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  background: var(--paper-2);
+}
+
+.combat-illustration {
+  width: 90px;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: var(--paper-3);
+  border: 1px dashed var(--muted);
+}
+
+.combat.defeat .combat-illustration,
+.combat.retreat .combat-illustration {
+  color: var(--blood);
+}
+
+.entries .notes {
+  padding-left: 1.1rem;
+  margin: 0.4rem 0;
+}
+
+.entries .entry-combat,
+.entries .entry-leader {
+  font-weight: bold;
+}
+
+.deltas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.delta-group h4 {
+  margin: 0.3rem 0 0.1rem;
+  font-size: 0.95rem;
+}
+
+.delta-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.gameover h2 {
+  font-size: 2rem;
+}
+
+.gameover.defeat h2 {
+  color: var(--blood);
+}
+
+/* ---------- Intro ---------- */
+.intro {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -31,10 +757,10 @@ body {
   text-align: center;
 }
 
-.start h1 {
-  margin: 0;
-  font-size: 3rem;
+.intro h1 {
+  font-size: 3.2rem;
   letter-spacing: 0.05em;
+  margin: 0;
 }
 
 .subtitle {
@@ -43,27 +769,56 @@ body {
   font-style: italic;
 }
 
-button {
-  font: inherit;
-  padding: 0.6rem 1.6rem;
-  border: 2px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
+.intro-text {
+  max-width: 620px;
+  font-style: italic;
 }
 
-button:hover,
-button:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.seed {
-  color: var(--blood);
+.intro-help {
+  text-align: left;
+  max-width: 560px;
+  font-size: 0.92rem;
 }
 
 .note {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* ---------- Dev ---------- */
+.debug {
+  position: fixed;
+  left: 0.6rem;
+  top: 3.8rem;
+  z-index: 90;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.3rem;
+  max-width: 420px;
+  font-size: 0.8rem;
+}
+
+.debug-body p {
+  margin: 0.3rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.dev-grid {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+  z-index: 200;
+}
+
+.dev-grid span {
+  border: 1px solid rgb(122 31 26 / 0.35);
+  color: rgb(122 31 26 / 0.7);
+  font: 11px monospace;
+  padding: 2px;
 }

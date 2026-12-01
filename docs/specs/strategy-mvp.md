@@ -332,39 +332,39 @@ Alles in `src/core/` läuft ohne DOM, React und Browser-APIs, headless in Node.
 ## 6. Akzeptanzkriterien (Definition of Done)
 
 ### Logik
-- [ ] `TurnResolver` führt die Phasen exakt in der Reihenfolge aus 3.2 aus
-- [ ] Bei gleichem Seed und gleichen Eingaben entsteht ein identischer Spielverlauf (Test)
-- [ ] `src/core/` enthält kein `Math.random()` und keinen Import aus React, DOM oder `src/ui/` (automatische Prüfung, z. B. ESLint-Regel oder Test)
-- [ ] Produktion, Verbrauch, Bau, Moral und Bevölkerung folgen den Regeln aus 3.3–3.5 (je ein Unit-Test)
-- [ ] Der Kartengenerator erzeugt 15–20 zusammenhängende Regionen. Die Startregion hat mindestens 2 Nachbarn. **Es gibt genau eine Heerstraßen-Kette (2–4 Regionen) und mindestens eine Wüstung**
-- [ ] Alle Trupp-Aktionen aus 3.7 funktionieren und haben Tests
-- [ ] Auf der Heerstraße sind 2 Regionen pro Runde möglich, außerhalb nur 1. Ein Doppelschritt, der die Heerstraße verlässt, wird abgelehnt (Test)
-- [ ] Sammeln ist pro Region nur einmal pro Jahreszeit möglich und wird beim Jahreszeitwechsel zurückgesetzt (Test)
-- [ ] Erfahrungspunkte und Stufenaufstieg folgen 3.7, der Stufenbonus wirkt im Auto-Resolver (Tests)
-- [ ] Der Auto-Resolver liefert alle 4 Ergebnisstufen, und die Todesschwelle verhält sich wie in 3.8 beschrieben (Tests mit festen Seeds)
-- [ ] Die Jahreszeiten wirken wie in 3.9 beschrieben
-- [ ] Der Kalender rechnet Runden korrekt in Datumsangaben um (Test)
-- [ ] Alle 8 Ereignisse lassen sich laden, Bedingungen und Folgen sind getestet, auch die Zusatzoptionen für *Schriftkundig*
-- [ ] Sieg, Niederlage und Endwertung funktionieren wie in 3.11 beschrieben
-- [ ] Alle Zahlen kommen aus `data/`, im Code steht keine Zahl als Regelwert
-- [ ] Alle Dateien in `data/` bestehen die zod-Prüfung (Test)
-- [ ] `npm run typecheck` läuft ohne Fehler
+- [x] `TurnResolver` führt die Phasen exakt in der Reihenfolge aus 3.2 aus
+- [x] Bei gleichem Seed und gleichen Eingaben entsteht ein identischer Spielverlauf (Test)
+- [x] `src/core/` enthält kein `Math.random()` und keinen Import aus React, DOM oder `src/ui/` (automatische Prüfung, z. B. ESLint-Regel oder Test)
+- [x] Produktion, Verbrauch, Bau, Moral und Bevölkerung folgen den Regeln aus 3.3–3.5 (je ein Unit-Test)
+- [x] Der Kartengenerator erzeugt 15–20 zusammenhängende Regionen. Die Startregion hat mindestens 2 Nachbarn. **Es gibt genau eine Heerstraßen-Kette (2–4 Regionen) und mindestens eine Wüstung**
+- [x] Alle Trupp-Aktionen aus 3.7 funktionieren und haben Tests
+- [x] Auf der Heerstraße sind 2 Regionen pro Runde möglich, außerhalb nur 1. Ein Doppelschritt, der die Heerstraße verlässt, wird abgelehnt (Test)
+- [x] Sammeln ist pro Region nur einmal pro Jahreszeit möglich und wird beim Jahreszeitwechsel zurückgesetzt (Test)
+- [x] Erfahrungspunkte und Stufenaufstieg folgen 3.7, der Stufenbonus wirkt im Auto-Resolver (Tests)
+- [x] Der Auto-Resolver liefert alle 4 Ergebnisstufen, und die Todesschwelle verhält sich wie in 3.8 beschrieben (Tests mit festen Seeds)
+- [x] Die Jahreszeiten wirken wie in 3.9 beschrieben
+- [x] Der Kalender rechnet Runden korrekt in Datumsangaben um (Test)
+- [x] Alle 8 Ereignisse lassen sich laden, Bedingungen und Folgen sind getestet, auch die Zusatzoptionen für *Schriftkundig*
+- [x] Sieg, Niederlage und Endwertung funktionieren wie in 3.11 beschrieben
+- [x] Alle Zahlen kommen aus `data/`, im Code steht keine Zahl als Regelwert
+- [x] Alle Dateien in `data/` bestehen die zod-Prüfung (Test)
+- [x] `npm run typecheck` läuft ohne Fehler
 
 ### Inhalt
-- [ ] `npm run check:anachronisms` läuft ohne Treffer über alle Texte (Startliste: Kartoffel, Kaffee, Tee, Uniform, Bajonett, Deutschland, Steinschloss, siehe Konzept Abschnitt 10)
+- [x] `npm run check:anachronisms` läuft ohne Treffer über alle Texte (Startliste: Kartoffel, Kaffee, Tee, Uniform, Bajonett, Deutschland, Steinschloss, siehe Konzept Abschnitt 10)
 
 ### UI und Spielbarkeit
-- [ ] Eine komplette Partie (24 Runden) ist ohne Absturz von Anfang bis Ende spielbar
-- [ ] Die Partie ist über einen Test-Link (statisches Hosting) in einem aktuellen Desktop-Browser spielbar
-- [ ] Jeder Wert hat einen Tooltip. Der Rundenbericht nennt die Ursachen
-- [ ] Die Kampf-Prognose wird vor dem Befehl angezeigt
-- [ ] Während einer kompletten Partie gibt es keine Fehler in der Browser-Konsole (Playwright-Prüfung)
+- [ ] Eine komplette Partie (24 Runden) ist ohne Absturz von Anfang bis Ende spielbar *(Bots: ja; im Browser von Hand: steht aus)*
+- [ ] Die Partie ist über einen Test-Link (statisches Hosting) in einem aktuellen Desktop-Browser spielbar *(nach dem Push prüfen)*
+- [x] Jeder Wert hat einen Tooltip. Der Rundenbericht nennt die Ursachen
+- [x] Die Kampf-Prognose wird vor dem Befehl angezeigt
+- [x] Während einer kompletten Partie gibt es keine Fehler in der Browser-Konsole (Playwright-Prüfung)
 
 ### Verifikation
-- [ ] Szenario `tests/scenarios/first_turns.json`: 3 Runden mit Bau, Erkunden und Sichern, jeweils mit Screenshot
-- [ ] Szenario `tests/scenarios/winter.json`: Start in Runde 18, Brennholzmangel führt zu Kälte-Folgen
-- [ ] Szenario `tests/scenarios/fouragier.json`: Ereignis 3 mit allen Optionen, mit und ohne Kornspeicher
-- [ ] **Headless-Simulation:** 200 Partien mit 3 Bot-Strategien (*passiv*: nur Siedlung · *gierig*: maximale Expansion · *ausgewogen*). Ausgabe: Überlebensrate, Ø Bevölkerung, Ø gesicherte Regionen
+- [x] Szenario `tests/scenarios/first_turns.json`: 3 Runden mit Bau, Erkunden und Sichern, jeweils mit Screenshot
+- [x] Szenario `tests/scenarios/winter.json`: Start in Runde 18, Brennholzmangel führt zu Kälte-Folgen
+- [x] Szenario `tests/scenarios/fouragier.json`: Ereignis 3 mit allen Optionen, mit und ohne Kornspeicher
+- [x] **Headless-Simulation:** 200 Partien mit 3 Bot-Strategien (*passiv*: nur Siedlung · *gierig*: maximale Expansion · *ausgewogen*). Ausgabe: Überlebensrate, Ø Bevölkerung, Ø gesicherte Regionen
   - Zielkorridor (Startannahme): *ausgewogen* überlebt in 60–85 % der Partien, *passiv* und *gierig* jeweils deutlich seltener. Damit lohnt sich Abwägung mehr als jedes Extrem
 
 ---
