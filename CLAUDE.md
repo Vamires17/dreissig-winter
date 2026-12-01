@@ -10,6 +10,7 @@ Realistisch, keine Fantasy. Browser: TypeScript (strict), Vite, React, Karte als
 - Setting, Fraktionen, Texte, Namen → docs/Konzept-Dreissigjaehriger-Krieg.md
   (Abschnitte 9 Sensibilität und 10 Anachronismen beachten)
 - Neues System oder neue Dateien → docs/ARCHITECTURE.md
+- Aktueller Stand und nächster Schritt → docs/NEXT.md (zuerst lesen)
 - Konkrete Aufgabe → passende Spec in docs/specs/ (aktuell: strategy-mvp.md)
 - Zahlenwerte/Balancing → NUR data/ (niemals Werte ins GDD schreiben)
 
