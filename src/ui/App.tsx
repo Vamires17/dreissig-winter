@@ -3,7 +3,9 @@ import { seedFromUrl } from "../app/game-state";
 import { actions, getUi, useGame, type UiState } from "../app/store";
 import { foodConsumption, productionPreview } from "../core/economy/economy";
 import { idleWorkers } from "../core/helpers";
+import { art, hideOnError } from "./art";
 import { DebugPanel, DevGrid } from "./DevTools";
+import { IconWarn } from "./Icons";
 import { EventDialog, GameOverDialog, ReportDialog } from "./Dialogs";
 import { MapView } from "./MapView";
 import { RegionInfo } from "./RegionInfo";
@@ -89,7 +91,10 @@ function Warnings({ ui }: { ui: UiState }) {
   return (
     <ul className="warnings" data-testid="warnings">
       {list.map((w) => (
-        <li key={w}>{w}</li>
+        <li key={w}>
+          <IconWarn />
+          {w}
+        </li>
       ))}
     </ul>
   );
@@ -98,19 +103,27 @@ function Warnings({ ui }: { ui: UiState }) {
 function Intro({ ui }: { ui: UiState }) {
   return (
     <main className="intro">
-      <h1 data-testid="title">Dreißig Winter</h1>
-      <p className="subtitle">{ui.data.scenario.title}</p>
-      <p className="intro-text">{ui.data.scenario.introText}</p>
-      <ul className="intro-help">
-        <li>Teile die Leute auf Feld, Holz und Bau auf und baue die Siedlung aus.</li>
-        <li>Schicke Trupps unter benannten Anführern aus: erkunden, sammeln, Regionen sichern.</li>
-        <li>Sorge vor: Im Winter wächst nichts, und ohne Brennholz erfriert ihr.</li>
-        <li>Alle Werte haben Tooltips. Fahre mit der Maus darüber.</li>
-      </ul>
-      <button type="button" className="primary" onClick={() => actions.newGame(seedFromUrl(window.location.search))} data-testid="new-game">
-        Neue Partie
-      </button>
-      <footer className="note">Prototyp · Graybox · Phase 1</footer>
+      <div className="intro-art">
+        <img src={art.combat("retreat")} alt="" onError={hideOnError} />
+      </div>
+      <div className="intro-text-col">
+        <h1 data-testid="title">Dreißig Winter</h1>
+        <p className="subtitle">{ui.data.scenario.title}</p>
+        <p className="modal-ornament" aria-hidden="true">
+          ❧ ✠ ❧
+        </p>
+        <p className="intro-text">{ui.data.scenario.introText}</p>
+        <ul className="intro-help">
+          <li>Teile die Leute auf Feld, Holz und Bau auf und baue die Siedlung aus.</li>
+          <li>Schicke Trupps unter benannten Anführern aus: erkunden, sammeln, Regionen sichern.</li>
+          <li>Sorge vor: Im Winter wächst nichts, und ohne Brennholz erfriert ihr.</li>
+          <li>Alle Werte haben Erklärungen. Fahre mit der Maus darüber.</li>
+        </ul>
+        <button type="button" className="primary" onClick={() => actions.newGame(seedFromUrl(window.location.search))} data-testid="new-game">
+          Neue Partie
+        </button>
+        <footer className="note">Prototyp · Phase 1</footer>
+      </div>
     </main>
   );
 }

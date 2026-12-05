@@ -1,0 +1,15 @@
+{
+  "description": "Illustrationen für den Prototyp (Higgsfield, Nano Banana 2, 05.12.2026). Prompts: assets/prompts/batch-2026-12-05.json. Verarbeitet (Zuschnitt, WebP) im Higgsfield-Sandbox mit ImageMagick.",
+  "archive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Jvdl4I6IYeAAIg94leEQxtwRp3/01d65bc7-eb70-4a06-a438-c19f11e0dcbb.gz",
+  "target": "public/assets",
+  "files": {
+    "regions": ["forest", "field", "moor", "deserted_village", "plague_village", "marauder_camp", "highway"],
+    "leaders": ["mercenary", "pastor", "barber", "poacher", "sutler", "schoolmaster", "farmers_son", "smith_widow"],
+    "combat": ["clear", "narrow", "retreat", "defeat"]
+  },
+  "jobs": {
+    "regions": ["3fc5ffa7", "17736b09", "cbde5121", "40cad822", "326feb18", "85cce02f", "df4d6356"],
+    "leaders": ["356650b9", "6976aa00", "3947c41a", "24c19c3e", "f398b602", "4704a7bb", "b23c738a", "16c3f0bb"],
+    "combat": ["1992b9d1", "1a5f9f96", "d79f5f3e", "926c5624"]
+  }
+}

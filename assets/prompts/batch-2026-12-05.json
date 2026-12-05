@@ -1,0 +1,253 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a dense cluster of deciduous trees and a few firs with a narrow path, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. No strong color accents."
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of furrowed fields with a few sheaves and a small barn, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. No strong color accents."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a moor with reeds, dark water pools and a wooden plank walkway, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. No strong color accents."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a deserted village of four roofless houses, a broken fence and an empty church tower, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. No strong color accents."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a small silent village with a straw cross and a yellow cloth tied at the gate, no people, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. Color accent: a small plague-yellow cloth."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a ragged camp of grey tents around a campfire, a bare gallows tree in the distance, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. Color accent: only the campfire is torch orange, tents stay grey."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "1:1",
+    "resolution": "1k",
+    "prompt": "Tiny bird's-eye view vignette of a winding wide dirt road with deep wheel ruts, a wayside cross and an abandoned cart, isolated on blank aged parchment, centered, square, no border, no text, no labels. 17th-century hand-colored topographic map vignette in the manner of Merian's town views, opaque flat gouache color fields with slightly irregular hand-drawn dark-brown ink outlines, worn print, faint plate tone, muted earthy palette of olive green, dark forest green, dull desaturated ochre, brown roofs, grey-blue water, even daylight from upper left. No strong color accents."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a discharged mercenary, about 45, weathered face, grey stubble, old scar, broad hat with a ragged feather, buff leather coat, faded red sash, matchlock musket with a smoldering match cord over the shoulder, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of faded red sash. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a rural pastor, about 55, gaunt tired face, plain dark clerical gown, simple white collar, holding a worn prayer book, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of none, only the pale collar. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a barber-surgeon, about 40, sharp attentive eyes, rolled sleeves, leather apron, pouch of instruments, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of a small blood-red stain on the apron. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a poacher, about 35, lean wary face, hooded cloak, crossbow over the shoulder, snares on the belt, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of none. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a camp follower woman (sutler), about 40, sturdy, headscarf, heavy back basket with pots and bottles, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of a copper pot in torch orange. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a thin village schoolmaster, about 50, worn doublet, small round spectacles, ink-stained fingers holding a quill, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of none. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a young peasant farmer's son, about 19, bare head, unkempt hair, linen smock, threshing flail, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of none. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "4:5",
+    "resolution": "1k",
+    "prompt": "Bust portrait of a blacksmith's widow, about 45, strong arms, leather apron, smith's hammer, dark mourning kerchief, alert gaze, three-quarter view, plain etched background with cross-hatching, portrait format 4:5. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of a glowing ember in torch orange. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "16:9",
+    "resolution": "1k",
+    "prompt": "Wide scene, 16:9: a small ragged band of armed peasants standing upright on a muddy field at dusk, holding captured pikes and a captured banner, defeated enemies fled in the distance. Main figures small to medium size in the left third, open calm space on the right, consequences shown rather than violence. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of torch orange from a burning brazier. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "16:9",
+    "resolution": "1k",
+    "prompt": "Wide scene, 16:9: an exhausted small band of armed peasants sitting on the ground after a skirmish, wounded being bandaged, smoke drifting over a field. Main figures small to medium size in the left third, open calm space on the right, consequences shown rather than violence. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of a small blood red bandage. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "16:9",
+    "resolution": "1k",
+    "prompt": "Wide scene, 16:9: a small group of figures seen from behind, retreating into a dark forest at dusk, carrying a wounded man. Main figures small to medium size in the left third, open calm space on the right, consequences shown rather than violence. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of none. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "nano_banana_2",
+    "aspect_ratio": "16:9",
+    "resolution": "1k",
+    "prompt": "Wide scene, 16:9: an empty muddy field after a lost skirmish, an abandoned small flag on the ground, crows on a bare tree, distant smoke, no visible bodies. Main figures small to medium size in the left third, open calm space on the right, consequences shown rather than violence. 17th-century copperplate etching in the manner of Jacques Callot, fine parallel and cross-hatching, bold irregular ink outline around the main figure, thin lines in the background, heavily desaturated soot and sepia palette, aged paper texture with faint plate tone, darker denser cross-hatching, worn print, hard side light from upper left, etched dark vignette, Central Europe during the Thirty Years' War, grim and weary but not horror, single small color accent of a small blood red torn flag. No fantasy, no monsters, no gore, no modern objects, no uniforms, no tricorn hat, no bayonet, no flintlock, no text, no letters, no border, no frame, no watermark."
+   }
+  }
+ ],
+ "meta": [
+  [
+   "region",
+   "forest"
+  ],
+  [
+   "region",
+   "field"
+  ],
+  [
+   "region",
+   "moor"
+  ],
+  [
+   "region",
+   "deserted_village"
+  ],
+  [
+   "region",
+   "plague_village"
+  ],
+  [
+   "region",
+   "marauder_camp"
+  ],
+  [
+   "region",
+   "highway"
+  ],
+  [
+   "leader",
+   "mercenary"
+  ],
+  [
+   "leader",
+   "pastor"
+  ],
+  [
+   "leader",
+   "barber"
+  ],
+  [
+   "leader",
+   "poacher"
+  ],
+  [
+   "leader",
+   "sutler"
+  ],
+  [
+   "leader",
+   "schoolmaster"
+  ],
+  [
+   "leader",
+   "farmers_son"
+  ],
+  [
+   "leader",
+   "smith_widow"
+  ],
+  [
+   "combat",
+   "clear"
+  ],
+  [
+   "combat",
+   "narrow"
+  ],
+  [
+   "combat",
+   "retreat"
+  ],
+  [
+   "combat",
+   "defeat"
+  ]
+ ]
+}

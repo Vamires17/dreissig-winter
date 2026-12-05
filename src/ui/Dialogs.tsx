@@ -3,7 +3,16 @@ import { dateLabel } from "../core/calendar";
 import { optionAvailable } from "../core/events/events";
 import type { ReportEntry, TurnReport } from "../core/types";
 import { fmt } from "./format";
+import { art, hideOnError } from "./art";
 import { Tip } from "./Tip";
+
+function Ornament() {
+  return (
+    <p className="modal-ornament" aria-hidden="true">
+      ❧ ✠ ❧
+    </p>
+  );
+}
 
 const KEY_LABEL: Record<string, string> = {
   food: "Nahrung",
@@ -61,13 +70,15 @@ export function ReportDialog({ report }: { report: TurnReport }) {
   return (
     <div className="modal-backdrop">
       <div className="modal report" role="dialog" aria-label="Rundenbericht" data-testid="report">
-        <h2>Bericht · {report.dateLabel}</h2>
+        <h2>Chronik</h2>
+        <p className="event-date">{report.dateLabel}</p>
+        <Ornament />
         {report.combats.map((c, i) => (
           <div key={i} className={`combat ${c.outcome}`} data-testid="combat-result">
-            <div className="combat-illustration" aria-hidden="true">
-              {c.outcome === "clear" || c.outcome === "narrow" ? "⚔" : "✝"}
+            <div className="combat-art" aria-hidden="true">
+              <img src={art.combat(c.outcome)} alt="" onError={hideOnError} />
             </div>
-            <div>
+            <div className="combat-text">
               <h3>
                 {OUTCOME[c.outcome]} in {c.regionName} <span className="muted">gegen {c.enemy}</span>
               </h3>
@@ -101,6 +112,7 @@ export function EventDialog({ ui }: { ui: UiState }) {
       <div className="modal event" role="dialog" aria-label={event.title} data-testid="event-dialog">
         <p className="event-date">{dateLabel(data, s.turn)}</p>
         <h2>{event.title}</h2>
+        <Ornament />
         <p className="event-text">{event.text}</p>
         {result === undefined ? (
           <div className="options">
@@ -146,6 +158,10 @@ export function GameOverDialog({ ui }: { ui: UiState }) {
     <div className="modal-backdrop">
       <div className={`modal gameover ${o.victory ? "victory" : "defeat"}`} role="dialog" aria-label="Partieende" data-testid="game-over">
         <h2>{o.victory ? "Überlebt" : "Untergegangen"}</h2>
+        <Ornament />
+        <div className="combat-art" aria-hidden="true">
+          <img src={art.combat(o.victory ? "clear" : "defeat")} alt="" onError={hideOnError} />
+        </div>
         <p className="chronicle">{o.chronicle}</p>
         {o.victory && (
           <p className="score">

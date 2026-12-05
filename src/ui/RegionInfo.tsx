@@ -1,5 +1,6 @@
 import { actions, type UiState } from "../app/store";
 import { regionById, raidRisk } from "../core/helpers";
+import { art, hideOnError } from "./art";
 import { gatheredThisSeason, moveTargets } from "../core/squads/squads";
 import { fmt } from "./format";
 import { Tip } from "./Tip";
@@ -24,7 +25,8 @@ export function RegionInfo({ ui }: { ui: UiState }) {
   const squad = s.squads.find((q) => q.id === ui.selectedSquadId && q.leaderId);
   const canMove = squad && moveTargets(data, s, squad).includes(r.id);
   return (
-    <div className="region-info" data-testid="region-info">
+    <div className={`region-info ${isHome ? "no-img" : ""}`} data-testid="region-info">
+      {!isHome && <img className="ri-img" src={art.region(r.typeId)} alt="" onError={hideOnError} />}
       <h3>
         {r.name} <span className="muted">· {t?.displayName}</span>
       </h3>

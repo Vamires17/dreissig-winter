@@ -7,10 +7,20 @@ import { TACTICS, type TacticId } from "../core/schemas";
 import { gatheredThisSeason, moveTargets, validateOrder } from "../core/squads/squads";
 import type { GameState, Leader, Squad, SquadOrder } from "../core/types";
 import { describeOrder } from "./format";
+import { art, hideOnError } from "./art";
 import { Tip } from "./Tip";
 
 const HEALTH: Record<Leader["health"], string> = { healthy: "gesund", wounded: "verwundet", threshold: "an der Todesschwelle" };
 const EQUIP = ["Knüppel und Sensen", "Äxte und Spieße", "Spieße und alte Harnische", "einzelne Musketen"];
+
+export function Portrait({ leader, small }: { leader: Leader; small?: boolean }) {
+  const state = leader.alive ? leader.health : "dead";
+  return (
+    <span className={`portrait ${state} ${small ? "small" : ""}`} data-testid={`portrait-${leader.id}`}>
+      <img src={art.leader(leader.archetypeId)} alt="" onError={hideOnError} />
+    </span>
+  );
+}
 
 export function LeaderLine({ data, leader }: { data: GameData; leader: Leader }) {
   const level = leaderLevel(data, leader);
@@ -57,6 +67,7 @@ export function SquadPanel({ ui }: { ui: UiState }) {
       <ul className="leaders">
         {s.leaders.map((l) => (
           <li key={l.id}>
+            <Portrait leader={l} small />
             <LeaderLine data={data} leader={l} />
             {l.alive && !leaderIsDeployed(s, l.id) && <span className="muted"> · im Lager</span>}
           </li>
@@ -147,13 +158,16 @@ function SquadCard({ ui, s, squad, index }: { ui: UiState; s: GameState; squad: 
       <h2>
         {title} <span className="muted">· {squad.size} Leute · Ausrüstung {squad.equipment}</span>
       </h2>
-      <p>
-        <LeaderLine data={data} leader={leader} />
-      </p>
+      <div className="squad-head">
+        <Portrait leader={leader} />
+        <div>
+          <LeaderLine data={data} leader={leader} />
       <p className="small-text">
         Standort: <b>{region.name}</b> ({data.regionTypes[region.typeId]?.displayName}, {region.state === "secured" ? "gesichert" : region.state === "explored" ? "erkundet" : "unerkundet"})
         {!isHome && (region.state === "explored" || region.state === "secured") ? ` · Gefahr ${region.danger}` : ""}
       </p>
+        </div>
+      </div>
       <div className="tactic">
         <Tip tip="Gilt für Erkunden (falls es zur Begegnung kommt) und Sichern.">Taktik:</Tip>
         {TACTICS.map((t) => (

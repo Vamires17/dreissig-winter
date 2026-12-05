@@ -1,20 +1,39 @@
-/* Graybox. Farben grob in Richtung Ruß und Papier, keine Endgrafik. */
-:root {
-  --paper: #e9e4d8;
-  --paper-2: #ded7c6;
-  --paper-3: #cfc6b0;
-  --ink: #1e1b17;
-  --soot: #3a352e;
-  --muted: #6e665a;
-  --blood: #7a1f1a;
-  --torch: #b5651d;
-  --plague: #a8932c;
-  --green: #3f5d2e;
-  --road: #7b5a36;
+/* „Ruß & Radierung“ – Farben, Schriften und Materialien nach docs/style-guide (Abschnitte 3, 6, 7). */
+@import "@fontsource/unifrakturmaguntia/400.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/im-fell-english/400.css";
+@import "@fontsource/im-fell-english/400-italic.css";
 
-  font: 15px/1.45 Georgia, "Times New Roman", serif;
-  color: var(--ink);
-  background: var(--paper);
+:root {
+  /* Basispalette (Style Guide 3.1) */
+  --russ: #1e1812;
+  --torf: #2e261d;
+  --umbra: #4a3f31;
+  --lehm: #6e5c45;
+  --rauch: #9c8b6c;
+  --pergament: #cfc2a6;
+  --bleiche: #e8dcc0;
+  /* Akzente (3.2), im UI nur Blutrot, Fackelorange, Pestgelb, Frostgrau */
+  --blut: #8e2b20;
+  --fackel: #c46a2b;
+  --pest: #b89a3a;
+  --frost: #8e979a;
+  --siegel: #7a2e2a;
+  --gruen: #4f5a3c;
+
+  --fraktur: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --antiqua: "EB Garamond", Garamond, Georgia, serif;
+  --fell: "IM Fell English", "EB Garamond", Georgia, serif;
+
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+
+  font: 17px/1.45 var(--antiqua);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--russ);
+  background: var(--pergament);
 }
 
 * {
@@ -24,6 +43,10 @@
 body {
   margin: 0;
   min-height: 100vh;
+  background:
+    var(--paper-noise),
+    var(--paper-fibres),
+    radial-gradient(ellipse at 30% 20%, #ddd1b5 0%, var(--pergament) 55%, #b9ab8c 100%);
 }
 
 h1,
@@ -31,30 +54,42 @@ h2,
 h3,
 h4 {
   font-weight: normal;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.35rem;
 }
 
 h2 {
-  font-size: 1.1rem;
-  letter-spacing: 0.03em;
-  border-bottom: 1px solid var(--paper-3);
-  padding-bottom: 0.15rem;
-  margin-top: 0.8rem;
+  font-family: var(--fell);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--umbra);
+  padding-bottom: 0.1rem;
+  margin-top: 0.9rem;
 }
 
+/* Siegel- und Stempel-Knöpfe (7.1) */
 button {
   font: inherit;
-  padding: 0.35rem 0.8rem;
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  font-size: 0.95rem;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid var(--russ);
+  border-radius: 2px;
+  background: linear-gradient(var(--bleiche), #ddd0b3);
+  color: var(--russ);
   cursor: pointer;
+  box-shadow: 1px 1px 0 var(--umbra);
+  transition: background 0.12s, transform 0.05s;
 }
 
 button:hover:not(:disabled),
 button:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--torf);
+  color: var(--bleiche);
+  outline: none;
+}
+
+button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
 button:disabled {
@@ -63,49 +98,67 @@ button:disabled {
 }
 
 button.small {
-  padding: 0.1rem 0.45rem;
+  padding: 0.05rem 0.45rem;
   font-size: 0.82rem;
 }
 
 button.primary {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 0.5rem 1.4rem;
+  font-family: var(--fell);
+  font-size: 1.1rem;
+  background: radial-gradient(circle at 35% 30%, #a3443a, var(--siegel) 60%, #5a1f1b);
+  color: var(--bleiche);
+  border: 2px solid #4a1714;
+  border-radius: 999px;
+  padding: 0.45rem 1.6rem;
+  box-shadow:
+    inset 0 0 0 3px rgb(232 220 192 / 0.18),
+    2px 2px 0 var(--russ);
+  letter-spacing: 0.04em;
 }
 
 button.primary:hover:not(:disabled) {
-  background: var(--blood);
-  border-color: var(--blood);
+  background: radial-gradient(circle at 35% 30%, #8e3a31, #5e211d 70%);
+  color: #fff3dc;
 }
 
 button.active {
-  background: var(--soot);
-  color: var(--paper);
+  background: var(--umbra);
+  color: var(--bleiche);
 }
 
 select,
 input {
   font: inherit;
+  font-size: 0.95rem;
+  color: var(--russ);
+  background: var(--bleiche);
+  border: 1px solid var(--umbra);
+}
+
+input[type="range"] {
+  accent-color: var(--siegel);
+  background: none;
+  border: none;
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--lehm);
 }
 
 .small-text {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
 }
 
 .up {
-  color: var(--green);
+  color: var(--gruen);
 }
 
 .down,
 .warn-text {
-  color: var(--blood);
+  color: var(--blut);
 }
 
-/* ---------- Tooltip ---------- */
+/* ---------- Tooltip: angehefteter Zettel (7.1) ---------- */
 .tip {
   position: relative;
   cursor: help;
@@ -115,20 +168,32 @@ input {
 .tip-box {
   display: none;
   position: absolute;
-  z-index: 50;
+  z-index: 60;
   left: 0;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   width: max-content;
-  max-width: 320px;
-  padding: 0.5rem 0.65rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.82rem;
-  line-height: 1.35;
-  box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
+  max-width: 330px;
+  padding: 0.55rem 0.7rem 0.6rem;
+  background: var(--paper-noise), #efe4c9;
+  color: var(--russ);
+  border: 1px solid var(--lehm);
+  font: 0.86rem/1.38 var(--antiqua);
+  box-shadow: 2px 4px 10px rgb(30 24 18 / 0.35);
   white-space: normal;
-  font-weight: normal;
   text-align: left;
+  transform: rotate(-0.4deg);
+}
+
+.tip-box::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 16px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b9584c, var(--siegel));
+  box-shadow: 1px 1px 1px rgb(0 0 0 / 0.4);
 }
 
 .tip:hover > .tip-box,
@@ -144,20 +209,18 @@ input {
   min-width: 1200px;
 }
 
+/* Almanach-Kopf als Holzschnitt-Leiste */
 .topbar {
+  position: relative;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.45rem 1rem;
-  background: var(--soot);
-  color: var(--paper);
-}
-
-.topbar .tip-box {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--ink);
+  padding: 0.35rem 1.1rem 0.45rem;
+  background: var(--paper-noise), linear-gradient(var(--torf), var(--russ));
+  color: var(--bleiche);
+  border-bottom: 3px double var(--rauch);
 }
 
 .date {
@@ -167,26 +230,37 @@ input {
 }
 
 .date [data-testid="date"] {
-  font-size: 1.15rem;
+  font-family: var(--fraktur);
+  font-size: 1.65rem;
+  letter-spacing: 0.02em;
 }
 
 .season,
 .turn {
-  font-size: 0.85rem;
-  opacity: 0.85;
-  margin-left: 0.6rem;
+  font-family: var(--fell);
+  font-size: 0.95rem;
+  color: var(--rauch);
+  margin-left: 0.7rem;
 }
 
 .resources {
   display: flex;
-  gap: 1.1rem;
+  gap: 1.2rem;
 }
 
 .res {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.15;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto;
+  column-gap: 0.4rem;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.res-icon {
+  grid-row: 1 / 4;
+  color: var(--pergament);
+  opacity: 0.85;
 }
 
 .res .tip-box {
@@ -194,92 +268,119 @@ input {
   right: 0;
 }
 
+.res .tip-box::before {
+  left: auto;
+  right: 16px;
+}
+
 .res-label {
-  font-size: 0.7rem;
+  font-family: var(--fell);
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.75;
+  letter-spacing: 0.1em;
+  color: var(--rauch);
 }
 
 .res-value {
-  font-size: 1.05rem;
+  font-size: 1.12rem;
 }
 
-.res.warn .res-value {
-  color: #ff9a8a;
+.res.warn .res-value,
+.res.warn .res-icon {
+  color: #e0806f;
 }
 
 .trend {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
 }
 
 .topbar .trend.up {
-  color: #a8d08d;
+  color: #b8c49a;
 }
 
 .topbar .trend.down {
-  color: #ff9a8a;
+  color: #e0806f;
 }
 
 .main {
   display: grid;
-  grid-template-columns: 1fr 430px;
+  grid-template-columns: 1fr 450px;
   min-height: 0;
 }
 
+/* Seitenleiste: Kirchenbuch / Register (7.1) */
 .side {
-  border-left: 2px solid var(--ink);
+  border-left: 3px double var(--umbra);
   overflow-y: auto;
-  padding: 0.6rem 0.9rem 1rem;
-  background: var(--paper);
+  padding: 0.6rem 1rem 1.2rem;
+  background:
+    var(--paper-noise),
+    repeating-linear-gradient(transparent 0 27px, rgb(110 92 69 / 0.16) 27px 28px),
+    linear-gradient(90deg, rgb(142 43 32 / 0.12) 0 2px, transparent 2px 30px),
+    #e2d6ba;
+  box-shadow: inset 8px 0 14px -10px rgb(30 24 18 / 0.5);
 }
 
 .tabs {
   display: flex;
-  gap: 0.3rem;
-  margin-top: 0.6rem;
+  gap: 0;
+  margin-top: 0.7rem;
+  border-bottom: 2px solid var(--russ);
 }
 
 .tabs button {
   flex: 1;
+  font-family: var(--fell);
+  font-size: 1.05rem;
+  border-radius: 4px 4px 0 0;
+  border-bottom: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.tabs button.active {
+  background: var(--russ);
+  color: var(--bleiche);
 }
 
 .bottombar {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.45rem 1rem;
-  border-top: 2px solid var(--ink);
-  background: var(--paper-2);
+  padding: 0.45rem 1.1rem;
+  border-top: 3px double var(--umbra);
+  background: var(--paper-noise), #d9ccad;
 }
 
 .warnings {
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1rem;
+  gap: 0.3rem 1.1rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
-  color: var(--blood);
+  font-size: 0.92rem;
+  color: var(--blut);
 }
 
-.warnings li::before {
-  content: "⚠ ";
+.warnings li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .error {
-  color: var(--paper);
-  background: var(--blood);
-  padding: 0.2rem 0.6rem;
+  color: var(--bleiche);
+  background: var(--blut);
+  padding: 0.2rem 0.7rem;
 }
 
 .end-turn {
-  min-width: 170px;
+  min-width: 190px;
 }
 
-/* ---------- Karte ---------- */
+/* ---------- Karte: Landtafel (6) ---------- */
 .map-wrap {
   position: relative;
   min-height: 0;
@@ -293,162 +394,343 @@ input {
   min-height: 0;
 }
 
-.map-bg {
-  fill: var(--paper-2);
+.map text {
+  font-family: var(--fell);
+}
+
+.map-paper {
+  fill: #d7c9a3;
+}
+
+.winter .map-paper {
+  fill: #e7eaea;
+}
+
+.season-tint {
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .edge {
-  stroke: var(--muted);
-  stroke-width: 2.5;
-  stroke-dasharray: 6 5;
+  stroke: var(--umbra);
+  stroke-width: 2.2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  fill: none;
 }
 
-.edge.highway {
-  stroke: var(--road);
+.winter .edge {
+  stroke: #5f6a6f;
+}
+
+.road-base {
+  stroke: #6b4b36;
+  stroke-width: 15;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.road-fill {
+  stroke: #b49a6a;
   stroke-width: 9;
-  stroke-dasharray: none;
-  opacity: 0.85;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.road-rut {
+  stroke: #6b4b36;
+  stroke-width: 1.3;
+  stroke-dasharray: 7 5;
+  fill: none;
+}
+
+.winter .road-base {
+  stroke: #3b4348;
+}
+
+.winter .road-fill {
+  stroke: #c9d1d3;
+}
+
+.winter .road-rut {
+  stroke: #3b4348;
 }
 
 .node-fog {
-  fill: var(--paper-3);
-  opacity: 0.6;
+  fill: var(--rauch);
+  opacity: 0.22;
 }
 
 .node {
   cursor: pointer;
 }
 
-.node-circle {
-  fill: var(--paper);
-  stroke: var(--soot);
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
+.node-ring {
+  fill: #e6dbbf;
+  stroke: var(--russ);
+  stroke-width: 2.2;
 }
 
-.node.explored .node-circle {
-  stroke-dasharray: none;
-  fill: #f3efe4;
+.node.visible .node-ring {
+  stroke-dasharray: 5 4;
+  fill: #ddd0b0;
 }
 
-.node.secured .node-circle {
-  stroke-dasharray: none;
-  fill: #dde3cc;
-  stroke: var(--green);
-  stroke-width: 3;
+.winter .node-ring {
+  fill: #eef0f0;
 }
 
-.node.home .node-circle {
-  fill: var(--soot);
-  stroke: var(--ink);
+.node-img {
+  pointer-events: none;
 }
 
-.node.home .node-icon {
-  fill: var(--paper);
+.node.visible .node-img {
+  filter: grayscale(1) contrast(1.3) brightness(1.1);
+  opacity: 0.55;
 }
 
-.node.highway .node-circle {
-  stroke: var(--road);
-  stroke-width: 3.5;
+.node.explored .node-img {
+  filter: saturate(0.5) sepia(0.15);
 }
 
-.node.plague_village .node-icon {
-  fill: var(--plague);
+.winter .node.secured .node-img,
+.winter .node.explored .node-img {
+  filter: grayscale(0.75) brightness(1.12) contrast(0.95);
 }
 
-.node.marauder_camp .node-icon {
-  fill: var(--blood);
+.winter .node.visible .node-img {
+  filter: grayscale(1) brightness(1.3) contrast(0.9);
+  opacity: 0.5;
 }
 
-.node.selected .node-circle {
-  stroke: var(--blood);
-  stroke-width: 4;
+.node-icon {
+  font-size: 24px;
+  text-anchor: middle;
+  fill: var(--russ);
+  pointer-events: none;
+}
+
+.node.selected .node-ring {
+  stroke: var(--blut);
+  stroke-width: 4.5;
 }
 
 .target-ring {
   fill: none;
-  stroke: var(--torch);
+  stroke: var(--fackel);
   stroke-width: 3;
-  stroke-dasharray: 3 4;
-}
-
-.node-icon {
-  font-size: 22px;
-  text-anchor: middle;
-  fill: var(--ink);
-  pointer-events: none;
+  stroke-dasharray: 3 5;
 }
 
 .node-name {
-  font-size: 15px;
+  font-size: 17px;
   text-anchor: middle;
-  fill: var(--ink);
+  fill: var(--russ);
+  stroke: #e3d7b9;
+  stroke-width: 4px;
+  paint-order: stroke;
   pointer-events: none;
 }
 
-.node-danger {
-  font-size: 13px;
-  fill: var(--blood);
-  font-weight: bold;
+.winter .node-name {
+  stroke: #eef0f0;
 }
 
-.node-seal {
-  font-size: 16px;
-  fill: var(--green);
-  font-weight: bold;
+.node-danger circle {
+  fill: var(--bleiche);
+  stroke: var(--blut);
+  stroke-width: 1.6;
+}
+
+.node-danger text {
+  font-size: 13px;
+  fill: var(--blut);
+  text-anchor: middle;
+  font-weight: 600;
+}
+
+/* Wachssiegel gesicherter Regionen (6.7) */
+.seal circle.wax {
+  fill: var(--siegel);
+  stroke: #4f1c19;
+  stroke-width: 1.5;
+}
+
+.seal circle.inner {
+  fill: none;
+  stroke: rgb(232 220 192 / 0.45);
+  stroke-width: 1.2;
+}
+
+.seal text {
+  fill: var(--bleiche);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.smoke {
+  fill: none;
+  stroke: #8a8f90;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.home-camp path,
+.home-camp line {
+  stroke: var(--russ);
+  stroke-width: 2;
+  fill: #a88f66;
+  stroke-linejoin: round;
+}
+
+.home-camp .fire {
+  fill: var(--fackel);
+  stroke: none;
 }
 
 .squad-marker {
   cursor: pointer;
 }
 
-.squad-marker path {
-  fill: var(--blood);
-  stroke: var(--ink);
+.squad-marker .pole {
+  stroke: var(--russ);
+  stroke-width: 2;
+}
+
+.squad-marker .flag {
+  fill: var(--umbra);
+  stroke: var(--russ);
   stroke-width: 1.5;
 }
 
-.squad-marker.selected path {
-  fill: var(--torch);
+.squad-marker.selected .flag {
+  fill: var(--fackel);
 }
 
 .squad-marker text {
-  fill: var(--paper);
-  font-size: 14px;
+  fill: var(--bleiche);
+  font-size: 13px;
   text-anchor: middle;
   pointer-events: none;
 }
 
+.cartouche rect {
+  fill: #e6dbbf;
+  stroke: var(--russ);
+  stroke-width: 2;
+}
+
+.cartouche .inner {
+  fill: none;
+  stroke: var(--umbra);
+  stroke-width: 0.8;
+}
+
+.cartouche .title {
+  font-family: var(--fraktur);
+  font-size: 28px;
+  fill: var(--russ);
+}
+
+.cartouche .sub {
+  font-size: 14px;
+  fill: var(--umbra);
+}
+
+.compass path {
+  fill: var(--umbra);
+  stroke: var(--russ);
+  stroke-width: 1;
+}
+
+.compass circle {
+  fill: none;
+  stroke: var(--umbra);
+}
+
+.compass text {
+  font-size: 14px;
+  text-anchor: middle;
+  fill: var(--russ);
+}
+
+.map-frame {
+  fill: none;
+  stroke: var(--russ);
+  stroke-width: 3;
+}
+
+.map-frame-inner {
+  fill: none;
+  stroke: var(--umbra);
+  stroke-width: 1;
+}
+
 .map-legend {
   display: flex;
-  gap: 1rem;
-  padding: 0.25rem 0.8rem;
-  font-size: 0.8rem;
-  color: var(--muted);
+  gap: 1.1rem;
+  padding: 0.2rem 1rem;
+  font-family: var(--fell);
+  font-size: 0.88rem;
+  color: var(--umbra);
 }
 
 .sw.highway {
   display: inline-block;
-  width: 22px;
-  height: 6px;
-  background: var(--road);
+  width: 26px;
+  height: 7px;
+  background: #b49a6a;
+  border: 2px solid #6b4b36;
+  vertical-align: middle;
+}
+
+.sw.seal {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--siegel);
   vertical-align: middle;
 }
 
 .legend-item.hint {
-  color: var(--torch);
+  color: var(--fackel);
 }
 
 /* ---------- Panels ---------- */
 .region-info {
-  background: var(--paper-2);
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 0.2rem 0.8rem;
+  background: var(--paper-noise), rgb(232 220 192 / 0.7);
+  border: 1px solid var(--rauch);
   padding: 0.5rem 0.7rem;
   min-height: 4.5rem;
 }
 
+.region-info .ri-img {
+  grid-row: 1 / 4;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--russ);
+}
+
+.region-info.no-img {
+  grid-template-columns: 1fr;
+}
+
+.region-info h3 {
+  font-family: var(--fell);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
 .region-info .facts {
   margin: 0.2rem 0 0.3rem;
-  padding-left: 1.1rem;
+  padding-left: 1rem;
 }
 
 .jobs {
@@ -457,13 +739,22 @@ input {
 }
 
 .jobs td {
-  padding: 0.18rem 0.2rem;
+  padding: 0.16rem 0.2rem;
+  height: 28px;
 }
 
 .jobs .out {
-  font-size: 0.82rem;
-  color: var(--muted);
+  font-size: 0.86rem;
+  color: var(--lehm);
   text-align: right;
+  font-style: italic;
+}
+
+.tally {
+  font-family: var(--fell);
+  letter-spacing: -0.05em;
+  color: var(--umbra);
+  font-size: 0.95rem;
 }
 
 .stepper {
@@ -478,8 +769,9 @@ input {
 }
 
 .stepper span {
-  min-width: 1.6rem;
+  min-width: 1.7rem;
   text-align: center;
+  font-size: 1.05rem;
 }
 
 .share {
@@ -487,7 +779,7 @@ input {
   align-items: center;
   gap: 0.6rem;
   margin-top: 0.4rem;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .share input {
@@ -504,6 +796,7 @@ input {
 
 .construction progress {
   flex: 1;
+  accent-color: var(--siegel);
 }
 
 .buildings {
@@ -517,18 +810,23 @@ input {
   grid-template-columns: 1fr auto auto;
   gap: 0.5rem;
   align-items: center;
-  padding: 0.15rem 0;
-  border-bottom: 1px dotted var(--paper-3);
+  padding: 0.1rem 0;
+  min-height: 28px;
 }
 
 .b-count {
-  color: var(--green);
+  color: var(--siegel);
 }
 
+/* Musterrolle (7.1) */
 .squad-card {
-  border: 1.5px solid var(--soot);
-  padding: 0.4rem 0.6rem 0.5rem;
-  margin: 0.6rem 0;
+  position: relative;
+  background: var(--paper-noise), rgb(236 226 202 / 0.85);
+  border: 1.5px solid var(--russ);
+  outline: 1px solid var(--rauch);
+  outline-offset: 2px;
+  padding: 0.5rem 0.7rem 0.6rem;
+  margin: 0.8rem 0;
 }
 
 .squad-card h2 {
@@ -537,12 +835,74 @@ input {
 }
 
 .squad-card.selected {
-  border-color: var(--torch);
-  box-shadow: 0 0 0 2px var(--torch);
+  outline: 2px solid var(--fackel);
 }
 
 .squad-card p {
   margin: 0.25rem 0;
+}
+
+.squad-head {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  width: 78px;
+  height: 98px;
+  border: 2px solid var(--russ);
+  outline: 1px solid var(--umbra);
+  outline-offset: 2px;
+  background: var(--umbra);
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait.small {
+  width: 44px;
+  height: 55px;
+  outline: none;
+  border-width: 1.5px;
+}
+
+/* Porträt-Zustände (5.4) per Filter: verwundet dunkler, Todesschwelle fast monochrom, tot grau mit Flor */
+.portrait.wounded img {
+  filter: brightness(0.8) saturate(0.7);
+}
+
+.portrait.threshold img {
+  filter: brightness(0.55) grayscale(0.85) contrast(1.2);
+}
+
+.portrait.threshold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, transparent 45%, rgb(30 24 18 / 0.75) 46%, transparent 49%);
+}
+
+.portrait.dead img {
+  filter: grayscale(1) brightness(0.75);
+}
+
+.portrait.dead::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: -16px;
+  width: 60px;
+  height: 10px;
+  background: var(--russ);
+  transform: rotate(40deg);
 }
 
 .deploy {
@@ -556,12 +916,16 @@ input {
   display: flex;
   gap: 0.7rem;
   align-items: center;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   flex-wrap: wrap;
 }
 
 .tactic label.disabled {
   opacity: 0.45;
+}
+
+.tactic input {
+  accent-color: var(--siegel);
 }
 
 .orders {
@@ -575,27 +939,35 @@ input {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+}
+
+.prognosis {
+  font-family: var(--fell);
 }
 
 .prognosis b {
-  color: var(--blood);
+  color: var(--blut);
 }
 
 .current-order {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 0.88rem;
+  color: var(--lehm);
 }
 
 .leaders {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
 }
 
 .leaders li {
-  padding: 0.2rem 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px dotted var(--rauch);
 }
 
 .trait,
@@ -603,31 +975,32 @@ input {
 .health,
 .dead-tag {
   display: inline-block;
-  font-size: 0.75rem;
-  padding: 0 0.3rem;
-  margin-right: 0.2rem;
-  border: 1px solid var(--muted);
+  font-size: 0.78rem;
+  padding: 0 0.35rem;
+  margin: 0 0.2rem 0.1rem 0;
+  border: 1px solid var(--lehm);
+  background: rgb(232 220 192 / 0.6);
 }
 
 .health {
-  border-color: var(--blood);
-  color: var(--blood);
+  border-color: var(--blut);
+  color: var(--blut);
 }
 
 .dead-tag {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--russ);
+  color: var(--bleiche);
 }
 
 .leader.dead b {
   text-decoration: line-through;
 }
 
-/* ---------- Dialoge ---------- */
+/* ---------- Dialoge: Flugblatt und Chronikseite (7.1) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgb(20 18 15 / 0.55);
+  background: radial-gradient(ellipse at center, rgb(30 24 18 / 0.45), rgb(30 24 18 / 0.78));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -635,27 +1008,61 @@ input {
 }
 
 .modal {
-  background: var(--paper);
-  border: 3px double var(--ink);
-  padding: 1.2rem 1.5rem;
-  width: min(720px, 92vw);
-  max-height: 88vh;
+  position: relative;
+  background: var(--paper-noise), var(--paper-fibres), #e9dec4;
+  border: 3px solid var(--russ);
+  outline: 1px solid var(--russ);
+  outline-offset: -9px;
+  padding: 1.5rem 1.9rem 1.3rem;
+  width: min(760px, 92vw);
+  max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  box-shadow:
+    0 0 0 6px #e9dec4,
+    0 0 0 8px var(--russ),
+    0 14px 40px rgb(0 0 0 / 0.6);
 }
 
 .modal h2 {
-  font-size: 1.4rem;
+  font-family: var(--fraktur);
+  font-size: 2.3rem;
   border: none;
+  text-align: center;
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+.modal-ornament {
+  text-align: center;
+  color: var(--umbra);
+  letter-spacing: 0.6em;
+  font-size: 0.8rem;
+  margin: -0.2rem 0 0.6rem;
 }
 
 .event-date {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--lehm);
+  font-family: var(--fell);
+  text-align: center;
+  font-size: 0.95rem;
 }
 
-.event-text,
+.event-text {
+  font-size: 1.08rem;
+  font-style: italic;
+}
+
+.event-text::first-letter {
+  font-family: var(--fraktur);
+  font-style: normal;
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.8;
+  padding: 0.15rem 0.4rem 0 0;
+  color: var(--siegel);
+}
+
 .chronicle {
   font-style: italic;
 }
@@ -664,48 +1071,83 @@ input {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  counter-reset: opt;
 }
 
 .options button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  grid-template-rows: auto auto;
+  align-items: baseline;
   text-align: left;
-  gap: 0.1rem;
+  gap: 0 0.3rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0;
+  background: rgb(232 220 192 / 0.55);
+  box-shadow: none;
+  border: 1px solid var(--umbra);
+}
+
+.options button::before {
+  counter-increment: opt;
+  content: counter(opt, upper-roman) ".";
+  grid-row: 1 / 3;
+  font-family: var(--fell);
+  font-size: 1.2rem;
+  color: var(--siegel);
+}
+
+.options button:hover:not(:disabled)::before {
+  color: var(--bleiche);
+}
+
+.options button b {
+  font-family: var(--fell);
+  font-weight: normal;
+  font-size: 1.12rem;
 }
 
 .options button span {
-  font-size: 0.85rem;
+  grid-column: 2;
+  font-size: 0.9rem;
 }
 
 .event-result {
-  border-left: 3px solid var(--blood);
-  padding-left: 0.7rem;
+  border-left: 3px solid var(--siegel);
+  padding-left: 0.8rem;
+  font-style: italic;
+  font-size: 1.05rem;
 }
 
 .combat {
-  display: flex;
-  gap: 1rem;
-  border: 1.5px solid var(--soot);
-  padding: 0.6rem;
-  margin-bottom: 0.8rem;
-  background: var(--paper-2);
+  margin-bottom: 0.9rem;
+  border: 1.5px solid var(--russ);
+  background: var(--paper-noise), rgb(220 207 176 / 0.6);
 }
 
-.combat-illustration {
-  width: 90px;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  background: var(--paper-3);
-  border: 1px dashed var(--muted);
+.combat-art {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--russ);
+  background: var(--umbra);
 }
 
-.combat.defeat .combat-illustration,
-.combat.retreat .combat-illustration {
-  color: var(--blood);
+.combat-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.combat-text {
+  padding: 0.5rem 0.8rem 0.6rem;
+}
+
+.combat-text h3 {
+  font-family: var(--fell);
+  font-size: 1.3rem;
+  margin: 0;
 }
 
 .entries .notes {
@@ -715,85 +1157,124 @@ input {
 
 .entries .entry-combat,
 .entries .entry-leader {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .deltas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.4rem 1.2rem;
-  margin-bottom: 0.8rem;
+  gap: 0.4rem 1.4rem;
+  margin: 0.5rem 0 0.9rem;
 }
 
 .delta-group h4 {
   margin: 0.3rem 0 0.1rem;
-  font-size: 0.95rem;
+  font-family: var(--fell);
+  font-size: 1.05rem;
+  border-bottom: 1px solid var(--rauch);
 }
 
 .delta-group ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
+}
+
+.modal .primary {
+  display: block;
+  margin: 0.4rem auto 0;
 }
 
 .gameover h2 {
-  font-size: 2rem;
+  font-size: 3rem;
 }
 
 .gameover.defeat h2 {
-  color: var(--blood);
+  color: var(--blut);
 }
 
-/* ---------- Intro ---------- */
+.score {
+  text-align: center;
+  font-family: var(--fell);
+  font-size: 1.2rem;
+}
+
+/* ---------- Titelseite ---------- */
 .intro {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(380px, 1fr) minmax(420px, 640px);
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
+  gap: 2.5rem;
+  padding: 2rem 4rem;
+}
+
+.intro-art {
+  position: relative;
+  border: 3px solid var(--russ);
+  outline: 1px solid var(--russ);
+  outline-offset: 6px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  background: var(--umbra);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.intro-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-text-col {
   text-align: center;
 }
 
 .intro h1 {
-  font-size: 3.2rem;
-  letter-spacing: 0.05em;
+  font-family: var(--fraktur);
+  font-size: 5rem;
+  line-height: 1;
   margin: 0;
+  letter-spacing: 0.01em;
 }
 
 .subtitle {
-  margin: 0;
-  color: var(--soot);
+  margin: 0.3rem 0 0;
+  color: var(--umbra);
+  font-family: var(--fell);
   font-style: italic;
+  font-size: 1.25rem;
 }
 
 .intro-text {
-  max-width: 620px;
   font-style: italic;
+  font-size: 1.1rem;
 }
 
 .intro-help {
   text-align: left;
-  max-width: 560px;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
+  margin: 1rem auto 1.4rem;
+  max-width: 520px;
 }
 
 .note {
   margin-top: 1.5rem;
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.85rem;
+  color: var(--lehm);
+  font-family: var(--fell);
 }
 
 /* ---------- Dev ---------- */
 .debug {
   position: fixed;
   left: 0.6rem;
-  top: 3.8rem;
+  top: 4.2rem;
   z-index: 90;
-  background: var(--paper);
-  border: 1px solid var(--ink);
+  background: var(--bleiche);
+  border: 1px solid var(--russ);
   padding: 0.3rem;
   max-width: 420px;
   font-size: 0.8rem;
@@ -817,8 +1298,8 @@ input {
 }
 
 .dev-grid span {
-  border: 1px solid rgb(122 31 26 / 0.35);
-  color: rgb(122 31 26 / 0.7);
+  border: 1px solid rgb(142 43 32 / 0.35);
+  color: rgb(142 43 32 / 0.7);
   font: 11px monospace;
   padding: 2px;
 }

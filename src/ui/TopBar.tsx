@@ -3,6 +3,7 @@ import { dateLabel, nextSeason, seasonOf, turnsUntilNextSeason } from "../core/c
 import { firewoodConsumption, foodConsumption, productionPreview } from "../core/economy/economy";
 import { availableWorkers, foodStorage, housing, membersOut, moraleTier, spoilageMod } from "../core/helpers";
 import { fmt } from "./format";
+import { IconBread, IconCandle, IconFirewood, IconMaterial, IconPeople } from "./Icons";
 import { Tip } from "./Tip";
 
 function lastDelta(ui: UiState, key: string): number | null {
@@ -121,10 +122,22 @@ export function TopBar({ ui }: { ui: UiState }) {
   );
 }
 
-function Res(props: { id: string; label: string; value: string; trend: number | null; tip: React.ReactNode; warn?: boolean }) {
+const RESOURCE_ICONS = {
+  population: IconPeople,
+  food: IconBread,
+  material: IconMaterial,
+  firewood: IconFirewood,
+  morale: IconCandle,
+} as const;
+
+function Res(props: { id: keyof typeof RESOURCE_ICONS; label: string; value: string; trend: number | null; tip: React.ReactNode; warn?: boolean }) {
   const t = props.trend;
+  const Icon = RESOURCE_ICONS[props.id];
   return (
     <Tip tip={props.tip} className={`res ${props.warn ? "warn" : ""}`}>
+      <span className="res-icon">
+        <Icon />
+      </span>
       <span className="res-label">{props.label}</span>
       <span className="res-value" data-testid={`res-${props.id}`}>
         {props.value}
