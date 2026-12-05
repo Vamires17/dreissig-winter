@@ -1,6 +1,6 @@
 # Übergabe an Claude Code
 
-> **Stand:** 01.12.2026 · **Erste spielbare Version** (Spec 1.4, Schritte 1–9 umgesetzt). Nächster Schritt: **Schritt 10 – selbst spielen, Spaß-Gate**.
+> **Stand:** 05.12.2026 · **Erste spielbare Version mit Look** (Spec 1.4, Schritte 1–9 umgesetzt; Style Guide „Ruß & Radierung“ umgesetzt). Nächster Schritt: **Schritt 10 – selbst spielen, Spaß-Gate**.
 
 ## Status
 | Bereich | Stand |
@@ -8,6 +8,7 @@
 | Spiellogik (Schritte 1–7) | ✅ Daten, Wirtschaft, Karte, Trupps, Kampf, Ereignisse, Rundenauflösung |
 | UI (Schritt 8) | ✅ Graybox im Browser, Tooltips, Rundenbericht, Kampf-Prognose |
 | Verifikation (Schritt 9) | ✅ 3 Szenarien mit Screenshots, Konsolen-Check, Debug-Panel, Raster |
+| Look | ✅ Style Guide „Ruß & Radierung“: Landtafel-Karte, Almanach-Kopf, Musterrolle, Flugblatt-Dialoge; 19 Illustrationen (7 Regionen, 8 Porträts, 4 Kampfbilder) via `npm run fetch:art` → `public/assets/art`. Ereignisse ohne Bild (nur Holzschnitt-Rahmen). |
 | Tests | ✅ `npm run typecheck`, `npm test` (181), `npm run test:e2e` (5) |
 | Simulation | ✅ passiv 62 %, gierig 30 %, ausgewogen 79 % (200 Partien, Zielkorridor erreicht) → `docs/playtest/sim-2026-12-01.md` |
 | Anachronismus-Prüfung | ✅ keine Treffer |
@@ -17,7 +18,8 @@
 
 ## Offen in der Spec (Abschnitt 6)
 - Eine komplette Partie von Hand im Browser spielen (Bots schaffen es, ein Mensch noch nicht geprüft).
-- Test-Link nach dem ersten Deploy prüfen.
+- Test-Link nach dem Deploy mit Bildern prüfen.
+- Bilder für Ereignisse (8) und die Heimat-Region fehlen noch.
 
 ## Nächste Schritte
 1. **Selbst 3 Partien spielen** (Test-Link oder `npm run dev`). Notizen in `docs/playtest/open.md` (Format: Datum · Seed · Beobachtung · Vorschlag). Der Seed steht im Partieende-Dialog und mit `?dev=1` im Debug-Panel.
