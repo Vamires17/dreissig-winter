@@ -206,7 +206,7 @@ input[type="range"] {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100vh;
-  min-width: 1200px;
+  min-width: 1100px;
 }
 
 /* Almanach-Kopf als Holzschnitt-Leiste */
@@ -962,6 +962,12 @@ input[type="range"] {
   font-size: 0.93rem;
 }
 
+.leader-where {
+  margin-left: auto;
+  white-space: nowrap;
+  font-style: italic;
+}
+
 .leaders li {
   display: flex;
   gap: 0.5rem;
@@ -1271,12 +1277,14 @@ input[type="range"] {
 .debug {
   position: fixed;
   left: 0.6rem;
-  top: 4.2rem;
+  bottom: 3.6rem;
   z-index: 90;
   background: var(--bleiche);
   border: 1px solid var(--russ);
   padding: 0.3rem;
   max-width: 420px;
+  max-height: 70vh;
+  overflow: auto;
   font-size: 0.8rem;
 }
 
@@ -1302,4 +1310,25 @@ input[type="range"] {
   color: rgb(142 43 32 / 0.7);
   font: 11px monospace;
   padding: 2px;
+}
+
+/* Schmalere Desktop-Fenster: Kopfleiste nicht über den Rand schieben */
+.turn,
+.season {
+  white-space: nowrap;
+}
+
+@media (max-width: 1360px) {
+  .season {
+    display: none;
+  }
+  .date [data-testid="date"] {
+    font-size: 1.4rem;
+  }
+  .resources {
+    gap: 0.8rem;
+  }
+  .main {
+    grid-template-columns: 1fr 400px;
+  }
 }

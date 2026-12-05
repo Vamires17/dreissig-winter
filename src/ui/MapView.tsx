@@ -248,7 +248,8 @@ function Smoke() {
 }
 
 function Cartouche({ x, y, title, sub }: { x: number; y: number; title: string; sub: string }) {
-  const w = 330;
+  // Breite aus der Titellänge: Fraktur läuft breit, feste 330 schnitten lange Titel ab.
+  const w = Math.max(300, Math.round(title.length * 14.5 + 48));
   const h = 70;
   return (
     <g className="cartouche" transform={`translate(${x},${y})`} pointerEvents="none">

@@ -69,7 +69,7 @@ export function SquadPanel({ ui }: { ui: UiState }) {
           <li key={l.id}>
             <Portrait leader={l} small />
             <LeaderLine data={data} leader={l} />
-            {l.alive && !leaderIsDeployed(s, l.id) && <span className="muted"> · im Lager</span>}
+            {l.alive && !leaderIsDeployed(s, l.id) && <span className="muted leader-where">im Lager</span>}
           </li>
         ))}
       </ul>
